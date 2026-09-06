@@ -1,105 +1,161 @@
 {
   "site": {
-    "brandLine": "For the ones who show up.",
+    "brandLine": "For the youth who inspire.",
     "heroHeadline": "LEGIONS",
     "heroSubhead": "For the youth who inspire",
-    "footerEmail": "hello@legions.tz",
-    "footerSocialHandle": "@legions.tz",
-    "footerCopyrightText": "© 2026 Legions Tz · Dar es Salaam, Tanzania"
+    "footerMeta": "Legions. Dar es Salaam, Tanzania.",
+    "instagramHandle": "@legions.tz",
+    "instagramUrl": "https://instagram.com/legions.tz",
+    "copyrightText": "© 2026 Legions Tz. All rights reserved."
   },
-  "pages": {
-    "home": {
-      "problemEyebrow": "Why this work exists",
-      "problemTitle": "Overflowing waste on public beaches. Families missing meals during Ramadhan. Schools that need shade, trees, and care.",
-      "problemBody": "The five projects on this site answer those exact conditions, one piece of visible work at a time.",
-      "whoEyebrow": "Who we are",
-      "whoTitle": "Who We Are",
-      "whoBody": "Legions moves where the need is visible: patched up walls, cleared shorelines, trees in the ground, families with one less thing to worry about. No hierarchy. No waiting on permission. Just students, graduates, and young professionals putting their hands where the problem is.",
-      "howEyebrow": "How we move",
-      "howTitle": "Hands in. Overhead out.",
-      "howIntro": "We keep the structure light so the work stays honest. Every shilling goes straight to materials, food, tools, and supplies. Nothing sits in an account.",
-      "pillars": [
-        {
-          "title": "Direct labor",
-          "body": "If a wall needs painting or a beach needs clearing, you'll find Legions members doing it themselves, not managing someone else who is."
-        },
-        {
-          "title": "No hierarchy",
-          "body": "People lead by showing up, not by title. No gatekeepers, no approval chains, no waiting for a meeting."
-        },
-        {
-          "title": "Peer fundraising",
-          "body": "Micro donations move through M-Pesa and Tigo Pesa in minutes, tracked in public, spent within days."
-        }
-      ],
-      "proofEyebrow": "No spin. Just receipts.",
-      "proofTitle": "Proof of work",
-      "ctaHeadline": "Bring hands, not status.",
-      "ctaBody": "Want to volunteer, donate, or help document the work? Tell us what you've got, we'll plug you into whatever's next."
+  "identity": {
+    "eyebrow": "Who we are",
+    "openLine": "Legions is people who give their time because their city asked for it, whether or not anyone thinks they are old enough yet.",
+    "short": "We are not waiting for permission to be useful."
+  },
+  "pillars": [
+    {
+      "slug": "about",
+      "label": "Who We Are",
+      "title": "Who We Are",
+      "href": "/about",
+      "intro": "A youth-led group in Dar es Salaam that turns an afternoon of spare time into something visible and lasting."
     },
-    "about": {
-      "mission": "Legions moves where the need is visible and keeps the response close to the ground.",
-      "tenets": [
-        {
-          "title": "Youth-Centric Leadership",
-          "body": "The organization relies heavily on the energy, fresh perspectives, and leadership of its student members to plan and execute its goals. It transforms empathy into tangible, hands-on action."
-        },
-        {
-          "title": "Collaborative Action",
-          "body": "Legions does not operate in a silo. A core part of its strategy involves collaborating with like-minded organizations, pooling resources, and expanding its network to maximize its footprint across Dar es Salaam."
-        },
-        {
-          "title": "Operational Agility",
-          "body": "Because the club is powered entirely by high school and university students, it can mobilize quickly for rapid response community needs and sustained campaigns. Over 139 student volunteers have contributed more than 2,600 hours of service."
-        }
-      ],
-      "timeline": [
-        {
-          "year": "2023",
-          "title": "Organized in Dar",
-          "description": "Legions took shape around student-led community service."
-        },
-        {
-          "year": "2024",
-          "title": "Grew the base",
-          "description": "More volunteers joined, projects expanded, and the work became more visible."
-        },
-        {
-          "year": "2025",
-          "title": "Built consistency",
-          "description": "The team deepened partnerships and kept showing up across the city."
-        }
-      ]
+    {
+      "slug": "what-we-do",
+      "label": "What We Do",
+      "title": "What We Do",
+      "href": "/what-we-do",
+      "intro": "Feeding families, restoring coastlines, planting trees, and building what a neighborhood can keep."
     },
-    "work": {
-      "intro": "The structure stays light so the work can stay honest, visible, and fast.",
-      "principles": [
-        {
-          "title": "Direct Labor",
-          "description": "If a wall needs painting or a beach needs clearing, you'll find Legions members doing it themselves, not managing someone else who is."
-        },
-        {
-          "title": "No Ego or Hierarchy",
-          "description": "People lead by showing up, not by title. No gatekeepers, no approval chains, no waiting for a meeting."
-        },
-        {
-          "title": "Peer Fundraising",
-          "description": "Micro donations move through M-Pesa and Tigo Pesa in minutes, tracked in public, spent within days."
-        }
-      ]
-    },
-    "join": {
-      "title": "Bring your name, email, and reason.",
-      "intro": "Add your full name, email, and why you want in. We will follow up with the right next step.",
-      "formHeading": "Name, email, why.",
-      "formBody": "Use this quick form if you want to volunteer, donate, or help document the work."
-    },
-    "volunteer": {
-      "title": "Sign up to show up.",
-      "intro": "Add your name, email, and a short note about why you want in.",
-      "formHeading": "New volunteer signup",
-      "formBody": "This page is just for new volunteers. Send your details and we will place you where the work is happening."
+    {
+      "slug": "get-involved",
+      "label": "Get Involved",
+      "title": "Get Involved",
+      "href": "/get-involved",
+      "intro": "Find your place. There is room for you whether you come for one afternoon or stay for years."
     }
+  ],
+  "story": {
+    "eyebrow": "Our Story",
+    "title": "Our Story",
+    "slug": "story",
+    "href": "/about/story",
+    "paragraphs": [
+      "Legions began in 2022, when a small group of students decided they did not want to wait until they were \"old enough\" to make a difference. What started as a few friends helping out around their neighborhood has grown into a group that shows up wherever the need is greatest, from food drives during Ramadhan to renovating housing for cancer patients.",
+      "We believe every person, regardless of age, has something to give. Our members give their time because they want their community to be better, not because anyone is asking them to. Some of us join for a single project and stay for years. Others show up for one afternoon and that is exactly the kind of help we need too. There is no minimum commitment to care about your city.",
+      "What ties every project together is the same standard: we do the work ourselves, we track every shilling that passes through our hands, and we measure ourselves by what actually got done, not by what we said we would do."
+    ]
   },
-  "projects": []
+  "values": {
+    "eyebrow": "Our Values",
+    "title": "How we see the work",
+    "slug": "values",
+    "href": "/about/values",
+    "items": [
+      {
+        "title": "Transparency",
+        "body": "Every donation is tracked from the moment it comes in to the moment it is spent, and any member or donor can ask to see exactly where it went."
+      },
+      {
+        "title": "Action",
+        "body": "We measure ourselves by what we have done, not by what we have planned to do. A project is not finished until the work is visible."
+      },
+      {
+        "title": "Opportunity for everyone",
+        "body": "You do not need years of experience, a title, or a certain age to help someone today. Some of our most active members joined as high schoolers with no volunteering background at all."
+      },
+      {
+        "title": "Community first",
+        "body": "Every project we take on responds to something real in Dar es Salaam, not a cause we picked because it sounded good."
+      }
+    ]
+  },
+  "howWereRun": {
+    "eyebrow": "How We're Run",
+    "title": "Young, self-funded, hands-on",
+    "slug": "how-were-run",
+    "href": "/about/how-were-run",
+    "paragraphs": [
+      "Legions has no paid staff and no office. Every project is planned and carried out by members, funded by donations raised through our own networks, and completed by people who show up in person to do the physical work themselves.",
+      "The rule is the same everywhere: do the work ourselves, track every shilling that passes through our hands, and measure ourselves by what actually got done. No project is counted as finished until the work is visible."
+    ]
+  },
+  "causes": {
+    "eyebrow": "Our Causes",
+    "title": "The causes we serve",
+    "intro": "Legions has worked across the causes our city needs most.",
+    "items": [
+      "Feeding families in need",
+      "Supporting patients and families through healthcare initiatives",
+      "Reforesting neighborhoods across the city",
+      "Building lasting infrastructure like clean water wells",
+      "Clearing our coastline of waste"
+    ]
+  },
+  "impact": {
+    "eyebrow": "Impact by the numbers",
+    "title": "What the work adds up to",
+    "intro": "Every number here comes with the story behind it, because a total on its own tells you little. Here is what these figures actually meant.",
+    "items": [
+      {
+        "number": "1,200+",
+        "label": "fasting individuals fed",
+        "context": "through our 2026 Ramadhan food drive, with 100% of funds going directly to food procurement."
+      },
+      {
+        "number": "170+",
+        "label": "trees planted",
+        "context": "across Dar es Salaam in partnership with Humanitree, from tribute plantings to whole school grounds."
+      },
+      {
+        "number": "1",
+        "label": "hand pump well built",
+        "context": "in 2024, providing lasting access to clean water for a community in need, donated in memory of the Marhumeen of the Khaki family."
+      }
+    ]
+  },
+  "getInvolved": {
+    "eyebrow": "Get Involved",
+    "title": "Find your place at Legions",
+    "intro": "Whether you have an afternoon or a standing weekly commitment, there is a place for you here.",
+    "body": "Every project depends on people willing to give their time, and every skill has a use, from physical labor to photography to fundraising to simply spreading the word. You do not need experience. You need to show up.",
+    "links": [
+      {
+        "label": "Volunteer",
+        "href": "/get-involved/volunteer",
+        "body": "Tell us about yourself and how you would like to help."
+      },
+      {
+        "label": "Donate",
+        "href": "/get-involved/donate",
+        "body": "Every shilling goes straight to the work, and every project publishes what it raised and spent."
+      },
+      {
+        "label": "Join a project",
+        "href": "/get-involved/join",
+        "body": "Share your name, email, and what draws you in."
+      }
+    ]
+  },
+  "volunteer": {
+    "title": "Come give an afternoon, or a season",
+    "intro": "Tell us a little about yourself and why you would like to get involved. A real person reads every submission, and we will follow up to help you find the project that fits your time and your skills.",
+    "formHeading": "Volunteer with us",
+    "formBody": "Full name, email, and a few words about why you want in. That is all we need to start."
+  },
+  "donate": {
+    "title": "Give directly to the work",
+    "intro": "Every shilling you give goes directly to the work: food packages, construction materials, paint, and supplies. Nothing is held back for administration, and every project publishes what it raised and how it was spent.",
+    "methodHeading": "Send a donation",
+    "methodBody": "Airtel Money, any amount, at the number below. It goes straight to the current project fund.",
+    "number": "+255 688 972 009",
+    "name": "Imran Osman"
+  },
+  "join": {
+    "title": "Find your place with us",
+    "intro": "Add your full name, email, and why you would like to be part of the work. We will write back and point you toward what fits your time and your skills.",
+    "formHeading": "Tell us who you are",
+    "formBody": "Name, email, and the reason you are reaching out. Nothing more is required."
+  }
 }
