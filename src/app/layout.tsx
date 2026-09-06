@@ -49,9 +49,10 @@ export default function RootLayout({
         <ScrollSystem />
         <main>{children}</main>
         <Footer
-          email={content.site.footerEmail}
-          socialHandle={content.site.footerSocialHandle}
-          copyrightText={content.site.footerCopyrightText}
+          footerMeta={content.site.footerMeta}
+          instagramHandle={content.site.instagramHandle}
+          instagramUrl={content.site.instagramUrl}
+          copyrightText={content.site.copyrightText}
         />
       </body>
     </html>

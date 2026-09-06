@@ -1,12 +1,14 @@
 import Link from 'next/link'
 
 export default function Footer({
-  email,
-  socialHandle,
+  footerMeta,
+  instagramHandle,
+  instagramUrl,
   copyrightText,
 }: {
-  email: string
-  socialHandle: string
+  footerMeta: string
+  instagramHandle: string
+  instagramUrl: string
   copyrightText: string
 }) {
 
@@ -17,16 +19,14 @@ export default function Footer({
           <span className="nav-wordmark">LEGIONS</span>
         </Link>
 
-        <p className="footer-copy">
-          {copyrightText} · {socialHandle} · {email}
-        </p>
+        <p className="footer-copy">{footerMeta}</p>
 
         <div className="footer-links">
           <a
-            href="https://instagram.com/legions.tz"
+            href={instagramUrl}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="Instagram"
+            aria-label={instagramHandle}
           >
             <svg
               width="20"
@@ -48,6 +48,8 @@ export default function Footer({
             </svg>
           </a>
         </div>
+
+        <span className="footer-legal">{copyrightText}</span>
       </div>
     </footer>
   )

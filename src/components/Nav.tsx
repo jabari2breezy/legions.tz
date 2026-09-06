@@ -8,10 +8,8 @@ import { useState } from 'react'
 const links = [
   { href: '/', label: 'Home' },
   { href: '/about', label: 'Who We Are' },
-  { href: '/work', label: 'How We Move' },
-  { href: '/projects', label: 'Proof' },
-  { href: '/join', label: 'Join' },
-  { href: '/volunteer', label: 'Volunteer' },
+  { href: '/what-we-do', label: 'What We Do' },
+  { href: '/get-involved', label: 'Get Involved' },
 ]
 
 export default function Nav({ brandLine }: { brandLine: string }) {
@@ -51,7 +49,7 @@ export default function Nav({ brandLine }: { brandLine: string }) {
           ))}
         </div>
 
-        <Link href="/volunteer" className="nav-cta">
+        <Link href="/get-involved/volunteer" className="nav-cta">
           Volunteer
         </Link>
 
