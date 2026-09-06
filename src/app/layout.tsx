@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { Inter, Space_Grotesk } from 'next/font/google'
+import { Fraunces, Inter } from 'next/font/google'
 import './globals.css'
 import Nav from '@/components/Nav'
 import Footer from '@/components/Footer'
@@ -8,14 +8,15 @@ import { readContent } from '@/lib/content'
 
 const inter = Inter({
   subsets: ['latin'],
-  weight: ['300', '400'],
+  weight: ['300', '400', '500'],
   variable: '--font-body',
   display: 'swap',
 })
 
-const spaceGrotesk = Space_Grotesk({
+const fraunces = Fraunces({
   subsets: ['latin'],
   weight: ['500', '700'],
+  style: ['normal'],
   variable: '--font-heading',
   display: 'swap',
 })
@@ -41,7 +42,7 @@ export default function RootLayout({
 }) {
   const content = readContent()
   return (
-    <html lang="en" className={`${inter.variable} ${spaceGrotesk.variable}`}>
+    <html lang="en" className={`${inter.variable} ${fraunces.variable}`}>
       <body>
         <div className="noise-overlay" aria-hidden="true" />
         <div className="bg-deep" aria-hidden="true" />
