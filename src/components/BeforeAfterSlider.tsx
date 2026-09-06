@@ -7,12 +7,14 @@ type BeforeAfterSliderProps = {
   before: string
   after: string
   alt: string
+  swapLabels?: boolean
 }
 
 export default function BeforeAfterSlider({
   before,
   after,
   alt,
+  swapLabels = false,
 }: BeforeAfterSliderProps) {
   const [position, setPosition] = useState(50)
 
@@ -46,8 +48,8 @@ export default function BeforeAfterSlider({
       />
 
       <div className="before-after-slider__labels" aria-hidden="true">
-        <span>Before</span>
-        <span>After</span>
+        <span>{swapLabels ? 'After' : 'Before'}</span>
+        <span>{swapLabels ? 'Before' : 'After'}</span>
       </div>
     </div>
   )

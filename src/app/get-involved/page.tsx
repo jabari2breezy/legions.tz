@@ -23,9 +23,6 @@ export default function GetInvolvedPage() {
             </span>
             <h1 className="page-title">{getInvolved.title}</h1>
           </MotionHeading>
-          <MotionCopy>
-            <p className="page-subtitle">{getInvolved.intro}</p>
-          </MotionCopy>
         </div>
       </section>
 

@@ -2,7 +2,6 @@ import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import { projects, getProjectBySlug } from '@/lib/projects'
 import type { Metadata } from 'next'
-import GlassSurface from '@/components/GlassSurface'
 import BeforeAfterSlider from '@/components/BeforeAfterSlider'
 import NextProjectSwipe from '@/components/NextProjectSwipe'
 import { MotionCopy, MotionHeading } from '@/components/PageMotion'
@@ -75,7 +74,7 @@ export default function ProjectPage({
 
       <section className="section" style={{ paddingTop: '2rem' }}>
         <div className="container">
-          <GlassSurface className={`project-detail-shell project-detail-shell--${project.layout}`}>
+          <div className={`project-detail-shell project-detail-shell--${project.layout}`}>
             {project.layout === 'numbers' && (
               <div className="project-detail-layout project-detail-layout--numbers">
                 <div>
@@ -109,6 +108,7 @@ export default function ProjectPage({
                       before={project.compareImages.before}
                       after={project.compareImages.after}
                       alt={project.title}
+                      swapLabels={project.slug === 'ujasiri-house'}
                     />
                   ) : (
                     <div className="project-detail-before-after">
@@ -190,7 +190,7 @@ export default function ProjectPage({
                 </div>
               </div>
             )}
-          </GlassSurface>
+          </div>
 
           <div className="project-detail-copy">
             <h2 className="project-detail-section-title">{project.headline}</h2>
@@ -207,6 +207,7 @@ export default function ProjectPage({
                   before={project.compareImages?.before ?? firstImage}
                   after={project.compareImages?.after ?? secondImage}
                   alt={project.title}
+                  swapLabels
                 />
                 <span className="project-detail-visual-caption">Before and after anchor.</span>
               </div>
@@ -217,6 +218,7 @@ export default function ProjectPage({
                   before={project.secondaryCompareImages.before}
                   after={project.secondaryCompareImages.after}
                   alt={`${project.title} detail`}
+                  swapLabels
                 />
                 <span className="project-detail-visual-caption">Second renovation pair.</span>
               </div>

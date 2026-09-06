@@ -86,10 +86,10 @@ export default function HomePage() {
                 desc: 'Micro donations move through M-Pesa and Tigo Pesa in minutes, tracked in public, spent within days.',
               },
             ].map((item) => (
-              <GlassSurface key={item.title} className="method-card">
+              <div key={item.title} className="method-card">
                 <h3>{item.title}</h3>
                 <p>{item.desc}</p>
-              </GlassSurface>
+              </div>
             ))}
           </div>
         </div>

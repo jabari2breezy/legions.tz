@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { Fraunces, Inter } from 'next/font/google'
+import { Inter, Lora } from 'next/font/google'
 import './globals.css'
 import Nav from '@/components/Nav'
 import Footer from '@/components/Footer'
@@ -13,10 +13,10 @@ const inter = Inter({
   display: 'swap',
 })
 
-const fraunces = Fraunces({
+const lora = Lora({
   subsets: ['latin'],
-  weight: ['500', '700'],
-  style: ['normal'],
+  weight: ['500', '600', '700'],
+  style: ['normal', 'italic'],
   variable: '--font-heading',
   display: 'swap',
 })
@@ -42,7 +42,7 @@ export default function RootLayout({
 }) {
   const content = readContent()
   return (
-    <html lang="en" className={`${inter.variable} ${fraunces.variable}`}>
+    <html lang="en" className={`${inter.variable} ${lora.variable}`}>
       <body>
         <div className="noise-overlay" aria-hidden="true" />
         <div className="bg-deep" aria-hidden="true" />

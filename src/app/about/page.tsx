@@ -24,9 +24,6 @@ export default function AboutPage() {
             </span>
             <h1 className="page-title">{content.identity.openLine}</h1>
           </MotionHeading>
-          <MotionCopy>
-            <p className="page-subtitle">{content.identity.short}</p>
-          </MotionCopy>
         </div>
       </section>
 

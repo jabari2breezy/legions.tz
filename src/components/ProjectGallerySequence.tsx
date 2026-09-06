@@ -14,7 +14,6 @@ type Segment = {
   src: string
   className: string
   span?: number
-  note?: string
 }
 
 function buildSegments(slug: string, images: string[]): Segment[] {
@@ -52,7 +51,7 @@ function buildSegments(slug: string, images: string[]): Segment[] {
   }
   if (slug === 'tree-planting') {
     return [
-      { src: a, className: 'gallery-seq__item gallery-seq__item--primary', note: 'No growth photo yet. This slot should become a return-visit image.' },
+      { src: a, className: 'gallery-seq__item gallery-seq__item--primary' },
       { src: b, className: 'gallery-seq__item gallery-seq__item--support' },
       { src: c, className: 'gallery-seq__item gallery-seq__item--support' },
       { src: d, className: 'gallery-seq__item gallery-seq__item--support' },
@@ -98,7 +97,6 @@ export default function ProjectGallerySequence({
             <span className="gallery-seq__frame">
               <Image src={segment.src} alt={`${title} photo ${index + 1}`} fill sizes="(max-width: 768px) 100vw, 70vw" />
             </span>
-            {segment.note ? <span className="gallery-seq__note">{segment.note}</span> : null}
           </button>
         ))}
       </section>
