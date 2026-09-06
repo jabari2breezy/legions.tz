@@ -126,10 +126,10 @@ export default function HomePage() {
                 you&apos;ve got, we&apos;ll plug you into whatever&apos;s next.
               </p>
               <div className="cta-buttons">
-                <MagneticButton href="/volunteer" className="btn-primary">
+                <MagneticButton href="/get-involved/volunteer" className="btn-primary">
                   Volunteer signup →
                 </MagneticButton>
-                <MagneticButton href="/join" className="btn-secondary">
+                <MagneticButton href="/get-involved/join" className="btn-secondary">
                   Share your interest ↑
                 </MagneticButton>
               </div>
