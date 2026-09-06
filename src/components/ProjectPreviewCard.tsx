@@ -22,7 +22,7 @@ export default function ProjectPreviewCard({ project }: ProjectPreviewCardProps)
   const secondaryStat = project.stats[1]
 
   return (
-    <Link href={`/projects/${project.slug}`} className={`project-preview project-preview--${project.layout}`}>
+    <Link href={`/what-we-do/${project.slug}`} className={`project-preview project-preview--${project.layout}`}>
       <GlassSurface className="project-preview-surface">
         <div className="project-preview-topline">
           <span className="project-preview-index">0{project.slug === 'ramadhan' ? 1 : project.slug === 'ujasiri-house' ? 2 : project.slug === 'beach-cleanups' ? 3 : project.slug === 'tree-planting' ? 4 : 5}</span>

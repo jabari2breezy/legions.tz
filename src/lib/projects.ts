@@ -6,6 +6,8 @@ export interface ProjectData {
   description: string
   stats: { value: string; label: string }[]
   impactNote: string
+  headline: string
+  body: string[]
   images: string[]
   layout: 'numbers' | 'gallery' | 'horizontal' | 'counter' | 'narrative'
   fieldLog: { time: string; message: string }[]
@@ -27,6 +29,12 @@ export const projects: ProjectData[] = [
     ],
     impactNote:
       'Hampers went directly to families and local orphanages with no overhead between the fundraiser and the food.',
+    headline: 'A citywide food drive, kept in good faith',
+    body: [
+      'Ramadhan is a month of fasting, and for many families it can also be a month of worry about how the evening meal will come together. Legions answered with a food drive that reached more than 1,200 fasting individuals across Dar es Salaam.',
+      'Every shilling raised went straight to food. The team bought in bulk from wholesale suppliers, which stretched the same budget farther and kept the focus on procurement rather than presentation.',
+      'Hampers went directly to families and local orphanages. There was no overhead sitting between the fundraiser and the food, which is exactly how we want every project to run.',
+    ],
     images: Array.from(
       { length: 13 },
       (_, i) => `/projects/ramadhan-project/ramadhan-project-${i + 1}.jpg`
@@ -51,6 +59,12 @@ export const projects: ProjectData[] = [
     ],
     impactNote:
       'The renovation focused on paint, repairs, and comfort for children undergoing cancer treatment and their families.',
+    headline: 'Turning a house into a place of hope',
+    body: [
+      'Tumaini La Maisha means hope for life. The house sits near Muhimbili National Hospital and gives families a place to stay while their children receive cancer treatment.',
+      'The renovation focused on the parts of the house families touch every day, not the parts people photograph once. Walls were painted, repairs were made, and rooms were made more comfortable for children and the parents who stay with them.',
+      'Every hand on this project was volunteer labor. Thirty or more families are served daily, and the finished rooms carry that work visibly.',
+    ],
     images: [
       '/projects/ujasiri-house/before.jpg',
       '/projects/ujasiri-house/after.jpg',
@@ -89,6 +103,12 @@ export const projects: ProjectData[] = [
     ],
     impactNote:
       'The shoreline work removed plastic, glass, and mixed waste across multiple cleanup sessions.',
+    headline: 'A cleaner coast, one pass at a time',
+    body: [
+      'Coco Beach and Msasani are beloved parts of the city, and they had been carrying more waste than anyone should accept. Legions organized cleanups that mobilized more than 150 volunteers.',
+      'The shoreline was cleared in passes, with sorting and hauling handled as separate jobs. That meant recyclable material and mixed trash were separated on site instead of piled together at the end.',
+      'In all, 1.5 tons of plastic, glass, and mixed waste were removed. The work has carried into cleanups tied to World Cleanup Day in partnership with Nipe Fagio.',
+    ],
     images: [
       ...Array.from(
         { length: 4 },
@@ -117,6 +137,12 @@ export const projects: ProjectData[] = [
     ],
     impactNote:
       'Student caretakers were assigned to keep the trees alive after the planting day.',
+    headline: 'Trees that survive, because care came after the planting',
+    body: [
+      'Project MYK brought trees into public school grounds across Dar es Salaam. The goal was never just the number planted, it was the number that stayed alive.',
+      'Care was built into the plan from the start. Student caretakers were assigned to water and watch the trees after the planting day, which is the real reason the survival rate matters more than the planting count alone.',
+      'In partnership with Humanitree, tribute plantings and whole school grounds have grown into more than 170 trees in the ground and counting.',
+    ],
     images: Array.from(
       { length: 7 },
       (_, i) => `/projects/tree-planting/tree-planting-${i + 1}.jpg`
@@ -142,6 +168,12 @@ export const projects: ProjectData[] = [
     ],
     impactNote:
       'The visits focused on sensory play, shared time, and donated learning supplies for the center.',
+    headline: 'Time spent together, and supplies that lasted',
+    body: [
+      'The Al Muntazir Special Needs Center welcomed Legions for a series of visits built around the students themselves.',
+      'The visits centered on hands-on time: sensory play, shared activities, and learning supplies that the children could actually handle and use. More than 40 students were engaged, and 25 volunteers were trained to work alongside them.',
+      'One hundred percent of the supplies were donated. The activity table carried the day, and that is the kind of visit we want to keep returning to.',
+    ],
     images: Array.from(
       { length: 8 },
       (_, i) => `/projects/amsen-visits/amsen-visits-${i + 1}.jpg`
