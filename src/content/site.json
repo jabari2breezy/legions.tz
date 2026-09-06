@@ -40,7 +40,7 @@
     "eyebrow": "Our Story",
     "title": "Our Story",
     "slug": "story",
-    "href": "/about/story",
+    "href": "/about#story",
     "paragraphs": [
       "Legions began in 2022, when a small group of students decided they did not want to wait until they were \"old enough\" to make a difference. What started as a few friends helping out around their neighborhood has grown into a group that shows up wherever the need is greatest, from food drives during Ramadhan to renovating housing for cancer patients.",
       "We believe every person, regardless of age, has something to give. Our members give their time because they want their community to be better, not because anyone is asking them to. Some of us join for a single project and stay for years. Others show up for one afternoon and that is exactly the kind of help we need too. There is no minimum commitment to care about your city.",
@@ -51,7 +51,7 @@
     "eyebrow": "Our Values",
     "title": "How we see the work",
     "slug": "values",
-    "href": "/about/values",
+    "href": "/about#values",
     "items": [
       {
         "title": "Transparency",
@@ -75,7 +75,7 @@
     "eyebrow": "How We're Run",
     "title": "Young, self-funded, hands-on",
     "slug": "how-were-run",
-    "href": "/about/how-were-run",
+    "href": "/about#how-were-run",
     "paragraphs": [
       "Legions has no paid staff and no office. Every project is planned and carried out by members, funded by donations raised through our own networks, and completed by people who show up in person to do the physical work themselves.",
       "The rule is the same everywhere: do the work ourselves, track every shilling that passes through our hands, and measure ourselves by what actually got done. No project is counted as finished until the work is visible."
@@ -104,9 +104,19 @@
         "context": "through our 2026 Ramadhan food drive, with 100% of funds going directly to food procurement."
       },
       {
+        "number": "3,729.7 kg",
+        "label": "of waste cleared from the coast",
+        "context": "on World Cleanup Day 2024 with Nipe Fagio, 463 volunteers across the city, filling 302 bags."
+      },
+      {
         "number": "170+",
         "label": "trees planted",
         "context": "across Dar es Salaam in partnership with Humanitree, from tribute plantings to whole school grounds."
+      },
+      {
+        "number": "30+",
+        "label": "families served daily",
+        "context": "at Ujasiri House, the Tumaini La Maisha hostel near Muhimbili, rebuilt for pediatric cancer care by volunteer hands."
       },
       {
         "number": "1",

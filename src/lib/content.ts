@@ -104,9 +104,9 @@ export function getDefaultContent(): SiteContent {
       short: 'We are not waiting for permission to be useful.',
     },
     pillars: [],
-    story: { eyebrow: 'Our Story', title: 'Our Story', slug: 'story', href: '/about/story', paragraphs: [] },
-    values: { eyebrow: 'Our Values', title: 'How we see the work', slug: 'values', href: '/about/values', items: [] },
-    howWereRun: { eyebrow: "How We're Run", title: 'Young, self-funded, hands-on', slug: 'how-were-run', href: '/about/how-were-run', paragraphs: [] },
+    story: { eyebrow: 'Our Story', title: 'Our Story', slug: 'story', href: '/about#story', paragraphs: [] },
+    values: { eyebrow: 'Our Values', title: 'How we see the work', slug: 'values', href: '/about#values', items: [] },
+    howWereRun: { eyebrow: "How We're Run", title: 'Young, self-funded, hands-on', slug: 'how-were-run', href: '/about#how-were-run', paragraphs: [] },
     causes: { eyebrow: 'Our Causes', title: 'The causes we serve', intro: '', items: [] },
     impact: { eyebrow: 'Impact by the numbers', title: 'What the work adds up to', intro: '', items: [] },
     getInvolved: {

@@ -11,6 +11,13 @@ const nextConfig = {
         destination: '/get-involved/volunteer',
         permanent: true,
       },
+      { source: '/about/story', destination: '/about#story', permanent: true },
+      { source: '/about/values', destination: '/about#values', permanent: true },
+      {
+        source: '/about/how-were-run',
+        destination: '/about#how-were-run',
+        permanent: true,
+      },
     ]
   },
 }

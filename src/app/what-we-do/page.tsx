@@ -1,5 +1,4 @@
 import type { Metadata } from 'next'
-import GlassSurface from '@/components/GlassSurface'
 import { MotionCopy, MotionHeading } from '@/components/PageMotion'
 import ProjectPreviewCard from '@/components/ProjectPreviewCard'
 import { projects } from '@/lib/projects'
@@ -41,32 +40,11 @@ export default function WhatWeDoPage() {
               Legions has worked across the causes our city needs most.
             </p>
           </MotionCopy>
-          <div className="method-grid">
-            {CAUSES.map((cause, i) => (
-              <GlassSurface key={cause} className="method-card">
-                <span
-                  style={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    width: '2.25rem',
-                    height: '2.25rem',
-                    borderRadius: '0.6rem',
-                    border: '1px solid var(--border-accent)',
-                    background: 'rgba(0, 245, 212, 0.08)',
-                    fontFamily: 'var(--font-heading)',
-                    fontWeight: 700,
-                    fontSize: '0.75rem',
-                    color: 'var(--accent)',
-                    marginBottom: '0.875rem',
-                  }}
-                >
-                  {String(i + 1).padStart(2, '0')}
-                </span>
-                <h3>{cause}</h3>
-              </GlassSurface>
+          <ul className="cause-list">
+            {CAUSES.map((cause) => (
+              <li key={cause}>{cause}</li>
             ))}
-          </div>
+          </ul>
         </div>
       </section>
 
@@ -83,13 +61,15 @@ export default function WhatWeDoPage() {
               Every number here carries the story behind it.
             </p>
           </MotionCopy>
-          <div className="method-grid">
+          <div className="stat-rows">
             {IMPACT.map((item) => (
-              <GlassSurface key={item.number} className="method-card">
-                <h3 style={{ fontSize: '2.5rem', color: 'var(--accent)' }}>{item.number}</h3>
-                <h4 style={{ margin: '0.25rem 0 0.75rem' }}>{item.label}</h4>
-                <p>{item.context}</p>
-              </GlassSurface>
+              <div className="stat-row" key={item.number + item.label}>
+                <div className="stat-value">{item.number}</div>
+                <div className="stat-row__copy">
+                  <h4>{item.label}</h4>
+                  <p>{item.context}</p>
+                </div>
+              </div>
             ))}
           </div>
         </div>

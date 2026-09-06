@@ -4,7 +4,6 @@ import { projects, getProjectBySlug } from '@/lib/projects'
 import type { Metadata } from 'next'
 import GlassSurface from '@/components/GlassSurface'
 import BeforeAfterSlider from '@/components/BeforeAfterSlider'
-import FieldLog from '@/components/FieldLog'
 import NextProjectSwipe from '@/components/NextProjectSwipe'
 import { MotionCopy, MotionHeading } from '@/components/PageMotion'
 import ProjectGallerySequence from '@/components/ProjectGallerySequence'
@@ -200,10 +199,7 @@ export default function ProjectPage({
             ))}
             <p className="note">{project.impactNote}</p>
           </div>
-
-          {project.slug === 'ramadhan' && <FieldLog entries={project.fieldLog} />}
-
-          <div style={{ marginTop: '4rem' }}>
+<div style={{ marginTop: '4rem' }}>
             <h2 className="project-detail-section-title">Gallery</h2>
             {project.slug === 'ujasiri-house' ? (
               <div className="project-detail-visual project-detail-visual--before-after">
@@ -236,8 +232,6 @@ export default function ProjectPage({
               }
             />
           </div>
-
-          {project.slug !== 'ramadhan' && <FieldLog entries={project.fieldLog} />}
 
           <div style={{ marginTop: '5rem' }}>
             <NextProjectSwipe

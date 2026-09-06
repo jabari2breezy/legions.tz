@@ -1,5 +1,4 @@
 import type { Metadata } from 'next'
-import GlassSurface from '@/components/GlassSurface'
 import MagneticButton from '@/components/MagneticButton'
 import { MotionCopy, MotionHeading } from '@/components/PageMotion'
 import { readContent } from '@/lib/content'
@@ -39,36 +38,22 @@ export default function GetInvolvedPage() {
               </p>
             </MotionCopy>
           </div>
-          <div className="method-grid" style={{ marginTop: '3rem' }}>
+          <div className="flow-list" style={{ marginTop: '3rem', maxWidth: '820px' }}>
             {getInvolved.links.map((link, i) => (
-              <GlassSurface key={link.href} className="method-card">
-                <span
-                  style={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    width: '2.25rem',
-                    height: '2.25rem',
-                    borderRadius: '0.6rem',
-                    border: '1px solid var(--border-accent)',
-                    background: 'rgba(0, 245, 212, 0.08)',
-                    fontFamily: 'var(--font-heading)',
-                    fontWeight: 700,
-                    fontSize: '0.75rem',
-                    color: 'var(--accent)',
-                    marginBottom: '0.875rem',
-                  }}
-                >
-                  {String(i + 1).padStart(2, '0')}
-                </span>
-                <h3>{link.label}</h3>
+              <div className="flow-item" key={link.href}>
+                <div className="flow-item__top">
+                  <span className="flow-item__index">
+                    {String(i + 1).padStart(2, '0')}
+                  </span>
+                  <h3>{link.label}</h3>
+                </div>
                 <p>{link.body}</p>
                 <div style={{ marginTop: '1.25rem' }}>
                   <MagneticButton href={link.href} className="btn-secondary">
                     {link.label} →
                   </MagneticButton>
                 </div>
-              </GlassSurface>
+              </div>
             ))}
           </div>
         </div>

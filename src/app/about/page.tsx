@@ -1,5 +1,4 @@
 import type { Metadata } from 'next'
-import Link from 'next/link'
 import GlassSurface from '@/components/GlassSurface'
 import MagneticButton from '@/components/MagneticButton'
 import { MotionCopy, MotionHeading } from '@/components/PageMotion'
@@ -13,6 +12,7 @@ export const metadata: Metadata = {
 
 export default function AboutPage() {
   const content = readContent()
+  const { story, values, howWereRun } = content
 
   return (
     <>
@@ -30,67 +30,77 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="section" style={{ paddingTop: '2rem' }}>
-        <div className="container">
-          <div style={{ display: 'grid', gap: '1rem', maxWidth: '760px' }}>
-            {content.pillars
-              .filter((p) => p.slug === 'about')
-              .map((p) => (
-                <p
-                  key={p.slug}
-                  style={{ color: 'var(--text-muted)', lineHeight: '1.85', fontSize: '1.125rem' }}
-                >
-                  {p.intro}
-                </p>
-              ))}
-            <p style={{ color: 'var(--text-muted)', lineHeight: '1.85', fontSize: '1.125rem' }}>
-              Legions began in 2022 with a small group of students who chose not to wait
-              for permission to be useful. What started as friends helping around their
-              neighborhood has become steady work across the city, from Ramadhan food
-              drives to housing renovation and tree planting.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <section className="section">
+      <section className="section" id="story" style={{ paddingTop: '2rem' }}>
         <div className="container">
           <MotionHeading>
             <span className="label" data-scroll-title>
-              {content.values.eyebrow}
+              {story.eyebrow}
             </span>
-            <h2 className="section-heading">{content.values.title}</h2>
+            <h2 className="section-heading">{story.title}</h2>
           </MotionHeading>
-          <div className="method-grid">
-            {content.values.items.map((item) => (
-              <GlassSurface key={item.title} className="method-card">
-                <h3>{item.title}</h3>
-                <p>{item.body}</p>
-              </GlassSurface>
+          <div style={{ display: 'grid', gap: '1.25rem', maxWidth: '760px' }}>
+            {story.paragraphs.map((text, i) => (
+              <MotionCopy key={i}>
+                <p
+                  style={{
+                    color: 'var(--text-muted)',
+                    lineHeight: '1.9',
+                    fontSize: '1.125rem',
+                  }}
+                >
+                  {text}
+                </p>
+              </MotionCopy>
             ))}
           </div>
-          <CenterLink href={content.values.href} label="Read our values" />
         </div>
       </section>
 
-      <section className="section">
+      <section className="section" id="values">
         <div className="container">
           <MotionHeading>
             <span className="label" data-scroll-title>
-              {content.impact.eyebrow}
+              {values.eyebrow}
             </span>
-            <h2 className="section-heading">{content.impact.title}</h2>
+            <h2 className="section-heading">{values.title}</h2>
           </MotionHeading>
-          <MotionCopy>
-            <p className="section-intro section-intro--quiet">{content.impact.intro}</p>
-          </MotionCopy>
-          <div className="method-grid">
-            {content.impact.items.map((item) => (
-              <GlassSurface key={item.number} className="method-card">
-                <h3 style={{ fontSize: '2.5rem', color: 'var(--accent)' }}>{item.number}</h3>
-                <h4 style={{ margin: '0.25rem 0 0.75rem' }}>{item.label}</h4>
-                <p>{item.context}</p>
-              </GlassSurface>
+          <div className="flow-list" style={{ maxWidth: '820px' }}>
+            {values.items.map((item, i) => (
+              <div className="flow-item" key={item.title}>
+                <div className="flow-item__top">
+                  <span className="flow-item__index">
+                    {String(i + 1).padStart(2, '0')}
+                  </span>
+                  <h3>{item.title}</h3>
+                </div>
+                <p>{item.body}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section" id="how-were-run">
+        <div className="container">
+          <MotionHeading>
+            <span className="label" data-scroll-title>
+              {howWereRun.eyebrow}
+            </span>
+            <h2 className="section-heading">{howWereRun.title}</h2>
+          </MotionHeading>
+          <div style={{ display: 'grid', gap: '1.25rem', maxWidth: '760px' }}>
+            {howWereRun.paragraphs.map((text, i) => (
+              <MotionCopy key={i}>
+                <p
+                  style={{
+                    color: 'var(--text-muted)',
+                    lineHeight: '1.9',
+                    fontSize: '1.125rem',
+                  }}
+                >
+                  {text}
+                </p>
+              </MotionCopy>
             ))}
           </div>
         </div>
@@ -108,14 +118,14 @@ export default function AboutPage() {
               </h2>
               <p className="cta-body">
                 Our story and our values only mean something when more people carry
-                them. Come read more, or find your place in the work.
+                them. Come see the work, or find your place in it.
               </p>
               <div className="cta-buttons">
                 <MagneticButton href="/get-involved/volunteer" className="btn-primary">
                   Volunteer with us
                 </MagneticButton>
-                <MagneticButton href="/about/story" className="btn-secondary">
-                  Read our story
+                <MagneticButton href="/what-we-do" className="btn-secondary">
+                  See the work
                 </MagneticButton>
               </div>
             </div>
@@ -123,15 +133,5 @@ export default function AboutPage() {
         </div>
       </section>
     </>
-  )
-}
-
-function CenterLink({ href, label }: { href: string; label: string }) {
-  return (
-    <div style={{ textAlign: 'center', marginTop: '2rem' }}>
-      <Link href={href} className="btn-secondary">
-        {label}
-      </Link>
-    </div>
   )
 }
