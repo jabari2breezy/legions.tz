@@ -4,6 +4,7 @@ import './styles.css'
 import { RouterProvider, useRouter } from './router'
 import { Cursor, Footer, Header, Preloader } from './components/Chrome'
 import { initSmoothScroll } from './lib/motion'
+import { initLiquidGlass } from './lib/liquidGlass'
 import { projects, projectUrl } from './data'
 import Home from './pages/Home'
 import About from './pages/About'
@@ -24,7 +25,10 @@ function Routes() {
 if ('scrollRestoration' in history) history.scrollRestoration = 'manual'
 
 function App() {
-  useEffect(() => initSmoothScroll(), [])
+  useEffect(() => {
+    initSmoothScroll()
+    initLiquidGlass()
+  }, [])
   return (
     <RouterProvider>
       <Preloader />

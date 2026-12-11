@@ -2,7 +2,7 @@ import { useState } from 'react'
 import type { FormEvent } from 'react'
 import Hero3D from '../components/Hero3D'
 import { Arrow, Split, useReady } from '../components/primitives'
-import { gsap, useMotion } from '../lib/motion'
+import { gsap, scrollToEl, useMotion } from '../lib/motion'
 
 export default function Involved() {
   const ready = useReady()
@@ -55,15 +55,20 @@ export default function Involved() {
         <div className="wrap gi-hero-copy">
           <p className="mono">Get involved</p>
           <h1 id="gi-title"><Split text="Find your place" /><br /><em><Split text="at Legions." /></em></h1>
-          <p className="lede">Whether you have an afternoon or a standing weekly commitment, there’s a place for you here. You don’t need experience. You need to show up.</p>
+          <p className="lede">Whether you have an afternoon or a standing weekly commitment, there’s a place for you here. Every project depends on people willing to give their time, and every skill has a use, from physical labor to photography to fundraising to simply spreading the word. You don’t need experience. You need to show up.</p>
+          <div className="gi-actions">
+            <a href="#volunteer" className="glass gi-action" onClick={(e) => { e.preventDefault(); scrollToEl('#volunteer') }}>Volunteer with us</a>
+            <a href="#donate" className="glass gi-action" onClick={(e) => { e.preventDefault(); scrollToEl('#donate') }}>Donate</a>
+            <a href="/work" className="glass gi-action">Join a project</a>
+          </div>
         </div>
       </section>
 
       <section className="gi-panels wrap" data-header="light" aria-label="Ways to help">
-        <article className="gi-panel gi-volunteer">
+        <article className="gi-panel gi-volunteer" id="volunteer">
           <p className="mono">Volunteer</p>
           <h2>Give your time.</h2>
-          <p>Tell us a little about yourself. A real person reads every submission and follows up to find the project that fits your time and skills.</p>
+          <p>Tell us a little about yourself and why you’d like to get involved. A real person reads every submission, and we’ll follow up to help you find the project that fits your time and your skills.</p>
           <form className="gi-form" onSubmit={submit}>
             <label className="field">
               <span>Full name</span>
@@ -78,7 +83,7 @@ export default function Involved() {
               <textarea name="reason" rows={4} required disabled={state === 'sending'} />
             </label>
             <button type="submit" className={`submit is-${state}`} disabled={state === 'sending'}>
-              <span>{state === 'sending' ? 'Sending…' : state === 'sent' ? 'Submitted — thank you' : 'Submit application'}</span>
+              <span>{state === 'sending' ? 'Sending…' : state === 'sent' ? 'Submitted — thank you' : 'Submit'}</span>
               <Arrow />
             </button>
             <p className={`form-note is-${state}`} aria-live="polite">
@@ -91,10 +96,10 @@ export default function Involved() {
           </form>
         </article>
 
-        <article className="gi-panel gi-donate">
+        <article className="gi-panel gi-donate" id="donate">
           <p className="mono">Donate</p>
           <h2>Put it straight<br />to work.</h2>
-          <p>Every shilling goes directly to food packages, construction materials, paint, and supplies. Nothing is held back for administration.</p>
+          <p>Every shilling you give goes directly to the work: food packages, construction materials, paint, and supplies. Nothing is held back for administration, and every project publishes what it raised and how it was spent.</p>
           <div className="donate-card">
             <span className="mono">Airtel Money</span>
             <strong>+255 688 972 009</strong>

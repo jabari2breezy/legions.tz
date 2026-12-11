@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { gsap, isTouch, lockScroll, prefersReduced, scrollToEl, ScrollTrigger, useMotion } from '../lib/motion'
 import { useRouter } from '../router'
-import { projects, img, projectUrl } from '../data'
+import { projects, projectUrl } from '../data'
 import { Arrow, Mark, Split, useDarTime } from './primitives'
 
 const nav = [
@@ -90,19 +90,24 @@ export function Header() {
     <>
       <a className="skip" href="#main" onClick={(e) => { e.preventDefault(); document.getElementById('main')?.focus() }}>Skip to content</a>
       <header className={`site-header ${hidden && !open ? 'is-hidden' : ''} ${open ? 'is-open' : ''} ${light && !open ? 'is-light' : ''}`}>
-        <a className="brand" href="/" aria-label="Legions home">
-          <Mark />
-          <span>LEGIONS</span>
-        </a>
-        <p className="header-meta">
-          <span>Dar es Salaam, Tanzania</span>
-          <span className="header-time">{time} EAT</span>
-        </p>
-        <button type="button" className="menu-btn" aria-controls="site-menu" aria-expanded={open} onClick={() => setOpen(!open)}>
-          <span className="menu-btn-label">{open ? 'Close' : 'Menu'}</span>
-          <span className="menu-btn-icon" aria-hidden="true"><i /><i /></span>
-        </button>
+        <div className="capsule glass">
+          <a className="brand" href="/" aria-label="Legions home">
+            <Mark />
+            <span>LEGIONS</span>
+          </a>
+          <nav className="capsule-nav" aria-label="Primary">
+            {nav.slice(1).map((n) => (
+              <a key={n.href} href={n.href} className={path === n.href || (n.href === '/work' && path.startsWith('/projects')) ? 'is-current' : ''}>{n.label}</a>
+            ))}
+          </nav>
+          <span className="header-time" aria-label={`Dar es Salaam time ${time}`}>{time}</span>
+          <button type="button" className="menu-btn" aria-controls="site-menu" aria-expanded={open} onClick={() => setOpen(!open)}>
+            <span className="visually-hidden">{open ? 'Close menu' : 'Open menu'}</span>
+            <span className="menu-btn-icon" aria-hidden="true"><i /><i /></span>
+          </button>
+        </div>
       </header>
+      <TabBar path={path} compact={hidden && !open} />
       <div className="menu" id="site-menu" ref={menu} aria-hidden={!open} {...(!open ? { inert: true } : {})}>
         <nav className="menu-links" aria-label="Main navigation">
           {nav.map((n, i) => (
@@ -114,7 +119,7 @@ export function Header() {
         </nav>
         <div className="menu-thumbs" aria-hidden="true">
           {projects.slice(0, 3).map((p) => (
-            <figure key={p.slug}><img src={img(p.images[0])} alt="" loading="lazy" /></figure>
+            <figure key={p.slug}><img src={p.hero} alt="" loading="lazy" /></figure>
           ))}
         </div>
         <div className="menu-meta">
@@ -125,6 +130,30 @@ export function Header() {
         <Mark className="menu-mark" />
       </div>
     </>
+  )
+}
+
+const tabIcons: Record<string, string> = {
+  '/': 'M4 11.5 12 5l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5h-5v5H5a1 1 0 0 1-1-1z',
+  '/about': 'M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm7 0a2.5 2.5 0 1 0 0-5M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5M15 14c2.6 0 4.6 1.6 5.2 4.6',
+  '/work': 'M4 5h7v7H4zM13 5h7v7h-7zM4 14h7v6H4zM13 14h7v6h-7z',
+  '/get-involved': 'M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z',
+}
+
+/** iOS-style floating tab bar for phones: a glass lens slides to the current tab. */
+function TabBar({ path, compact }: { path: string; compact: boolean }) {
+  const current = path.startsWith('/projects') ? '/work' : nav.find((n) => n.href === path)?.href ?? '/'
+  const index = nav.findIndex((n) => n.href === current)
+  return (
+    <nav className={`tabbar glass ${compact ? 'is-compact' : ''}`} aria-label="Sections" style={{ '--tab': index } as React.CSSProperties}>
+      <span className="tabbar-lens glass" aria-hidden="true" />
+      {nav.map((n) => (
+        <a key={n.href} href={n.href} className={current === n.href ? 'is-current' : ''} aria-current={current === n.href ? 'page' : undefined}>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d={tabIcons[n.href]} /></svg>
+          <span>{n.href === '/' ? 'Home' : n.href === '/about' ? 'About' : n.href === '/work' ? 'Work' : 'Join'}</span>
+        </a>
+      ))}
+    </nav>
   )
 }
 

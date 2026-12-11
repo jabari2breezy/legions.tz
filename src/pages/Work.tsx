@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Arrow, Split, useReady } from '../components/primitives'
-import { img, projects, projectUrl } from '../data'
+import { projects, projectUrl } from '../data'
 import { gsap, isTouch, prefersReduced, ScrollTrigger, useMotion } from '../lib/motion'
 
 const faces = [...projects, ...projects] // ten faces round the ring
@@ -125,6 +125,7 @@ export default function Work() {
                 <a
                   key={i}
                   href={projectUrl(f)}
+                  data-flip
                   className={`ring-face ${i % projects.length === current ? 'is-current' : ''}`}
                   style={{ '--i': i } as React.CSSProperties}
                   tabIndex={i < projects.length ? 0 : -1}
@@ -132,7 +133,7 @@ export default function Work() {
                   aria-label={i < projects.length ? `Open ${f.name}` : undefined}
                   draggable={false}
                 >
-                  <img src={img(f.images[0])} alt="" draggable={false} />
+                  <img src={f.hero} alt="" draggable={false} />
                   <span className="mono">{f.id}</span>
                 </a>
               ))}
@@ -161,7 +162,7 @@ export default function Work() {
           ))}
         </ol>
         <div className={`index-preview ${hover !== null ? 'is-on' : ''}`} ref={preview} aria-hidden="true">
-          {projects.map((x, i) => <img key={x.slug} src={img(x.images[1] ?? x.images[0])} alt="" className={hover === i ? 'is-on' : ''} loading="lazy" />)}
+          {projects.map((x, i) => <img key={x.slug} src={x.photos[1]} alt="" className={hover === i ? 'is-on' : ''} loading="lazy" />)}
         </div>
       </section>
     </main>

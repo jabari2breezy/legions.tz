@@ -1,19 +1,12 @@
 import { useEffect } from 'react'
 import Hero3D from '../components/Hero3D'
 import { Arrow, Magnetic, Mark, Split, useReady } from '../components/primitives'
-import { img, projects, projectUrl } from '../data'
+import { causes, impact, projects, projectUrl } from '../data'
 import { gsap, rollNumber, scrollToEl, ScrollTrigger, useMotion } from '../lib/motion'
 
 const statement =
   'Legions is a youth-led collective turning care into practical work across Dar es Salaam: meals, shade, safer coastlines, and more welcoming places to heal.'
 
-const ledger: [string, string, string][] = [
-  ['11.7M', 'TSh Ramadhan goal, exceeded', 'The Ramadhan Project'],
-  ['3,729.7', 'kg removed from the coast in one cleanup', 'Coastal Beach Cleanups'],
-  ['463', 'volunteers on that single day', 'Coastal Beach Cleanups'],
-  ['170+', 'trees planted', 'Tree Planting'],
-  ['100%', 'volunteer labour at Ujasiri House', 'Ujasiri House Renovation'],
-]
 
 export default function Home() {
   const ready = useReady()
@@ -90,13 +83,15 @@ export default function Home() {
         cards.forEach((card) => gsap.fromTo(card.querySelector('img'), { scale: 1.25 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: card, start: 'top bottom', end: 'top 12%', scrub: true } }))
       })
 
+      gsap.from('.cause', { x: -40, opacity: 0, stagger: 0.07, duration: 0.9, ease: 'expo.out', scrollTrigger: { trigger: '.causes-list', start: 'top 80%', once: true } })
+      gsap.from('.impact', { y: 60, opacity: 0, rotateX: -25, transformPerspective: 900, stagger: 0.1, duration: 1.1, ease: 'expo.out', scrollTrigger: { trigger: '.impact-grid', start: 'top 85%', once: true } })
       // Ledger rows draw their rule, then the figures roll
-      gsap.utils.toArray<HTMLElement>('.ledger-row').forEach((row) => {
+      gsap.utils.toArray<HTMLElement>(".impact").forEach((row) => {
         gsap.from(row, { '--rule': 0, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: row, start: 'top 88%', once: true } })
         const n = row.querySelector<HTMLElement>('strong')
         if (n) rollNumber(n, row)
       })
-      gsap.from('.ledger-head .wi', { yPercent: 110, stagger: 0.05, duration: 1, ease: 'expo.out', scrollTrigger: { trigger: '.ledger', start: 'top 70%', once: true } })
+      gsap.utils.toArray<HTMLElement>('.ledger-head').forEach((h) => gsap.from(h.querySelectorAll('.wi'), { yPercent: 110, stagger: 0.05, duration: 1, ease: 'expo.out', scrollTrigger: { trigger: h, start: 'top 80%', once: true } }))
 
       // Join: the type climbs out of its mask, the mark turns with the scroll
       gsap.from('.join-head .wi', { yPercent: 110, stagger: 0.06, duration: 1.1, ease: 'expo.out', scrollTrigger: { trigger: '.join', start: 'top 65%', once: true } })
@@ -171,9 +166,9 @@ export default function Home() {
           </header>
           {projects.map((p) => (
             <article className="note" key={p.slug}>
-              <a className="note-inner" href={projectUrl(p)} data-cursor="Open" data-label={p.name}>
+              <a className="note-inner" data-flip href={projectUrl(p)} data-cursor="Open" data-label={p.name}>
                 <div className="note-frame">
-                  <img src={img(p.images[0])} alt={`${p.name}, Legions volunteers at work`} loading="lazy" />
+                  <img src={p.hero} alt={`${p.name}, Legions volunteers at work`} loading="lazy" />
                 </div>
                 <span className="note-index" aria-hidden="true">{p.id}</span>
                 <div className="note-copy">
@@ -193,18 +188,33 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="causes wrap" data-header="light" aria-labelledby="causes-title">
+        <div className="causes-side">
+          <p className="mono">What we do</p>
+          <h2 id="causes-title" className="ledger-head"><Split text="Our" /> <em><Split text="causes." /></em></h2>
+          <p>Legions has worked across the causes our city needs most.</p>
+        </div>
+        <ul className="causes-list">
+          {causes.map((c, i) => (
+            <li className="cause" key={c}><span className="mono">0{i + 1}</span>{c}</li>
+          ))}
+        </ul>
+      </section>
+
       <section className="ledger wrap" data-header="light" aria-labelledby="ledger-title">
         <div className="ledger-side">
           <p className="mono">No spin. Just receipts.</p>
-          <h2 id="ledger-title" className="ledger-head"><Split text="What actually" /><br /><em><Split text="got done." /></em></h2>
+          <h2 id="ledger-title" className="ledger-head"><Split text="Impact by" /><br /><em><Split text="the numbers." /></em></h2>
           <a href="/work" className="ulink">See every field note <Arrow /></a>
         </div>
-        <ol className="ledger-rows">
-          {ledger.map(([n, l, src]) => (
-            <li className="ledger-row" key={l}>
-              <strong data-value={n}>{n}</strong>
-              <span>{l}</span>
-              <small className="mono">{src}</small>
+        <ol className="impact-grid">
+          {impact.map((it) => (
+            <li className="impact glass glass--light" key={it.label}>
+              <a href={it.href}>
+                <strong data-value={it.n}>{it.n}</strong>{it.unit && <b className="impact-unit">{it.unit}</b>}
+                <span>{it.label}</span>
+                <Arrow dir="up-right" />
+              </a>
             </li>
           ))}
         </ol>

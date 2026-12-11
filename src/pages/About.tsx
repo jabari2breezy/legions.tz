@@ -1,8 +1,9 @@
 import { useState } from 'react'
 import Hero3D from '../components/Hero3D'
 import { Arrow, Magnetic, Split, useReady } from '../components/primitives'
-import { img, projects } from '../data'
-import { gsap, useMotion } from '../lib/motion'
+import { causes, impact, projects } from '../data'
+import Partners from '../components/Partners'
+import { gsap, rollNumber, useMotion } from '../lib/motion'
 
 const story = [
   'Legions began in 2022, when a small group of students decided they didn’t want to wait until they were “old enough” to make a difference. What started as a few friends helping out around their neighborhood has grown into a group that shows up wherever the need is greatest, from food drives during Ramadhan to renovating housing for cancer patients.',
@@ -15,7 +16,7 @@ const values: [string, string][] = [
   ['Opportunity for everyone.', 'You don’t need years of experience, a title, or a certain age to help someone today. Some of our most active members joined as high schoolers with no volunteering background at all.'],
   ['Community first.', 'Every project we take on responds to something real in Dar es Salaam.'],
 ]
-const tunnel = projects.flatMap((p) => p.images.slice(0, 2)).slice(0, 9)
+const tunnel = projects.flatMap((p) => p.photos.slice(2, 4)).slice(0, 9)
 
 export default function About() {
   const ready = useReady()
@@ -38,6 +39,9 @@ export default function About() {
         gsap.from('.story-year .c', { yPercent: 110, stagger: 0.06, duration: 1, ease: 'expo.out', scrollTrigger: { trigger: '.story', start: 'top 70%', once: true } })
       })
 
+      gsap.from('.cause', { x: -40, opacity: 0, stagger: 0.07, duration: 0.9, ease: 'expo.out', scrollTrigger: { trigger: '.causes-list', start: 'top 80%', once: true } })
+      gsap.from('.impact', { y: 60, opacity: 0, stagger: 0.1, duration: 1.1, ease: 'expo.out', scrollTrigger: { trigger: '.impact-grid', start: 'top 85%', once: true } })
+      gsap.utils.toArray<HTMLElement>('.impact strong').forEach((n) => rollNumber(n, n))
       gsap.from('.value', { '--rule': 0, duration: 1.2, stagger: 0.08, ease: 'expo.out', scrollTrigger: { trigger: '.values', start: 'top 75%', once: true } })
 
       // How we're run: photographs fly past in depth around the statement
@@ -67,7 +71,8 @@ export default function About() {
 
       <section className="story wrap" data-header="light" aria-labelledby="story-title">
         <div className="story-side">
-          <h2 id="story-title" className="mono">Our story</h2>
+          <p className="mono">Since</p>
+          <h2 id="story-title" className="story-h">Our <em>story</em></h2>
           <p className="story-year" aria-hidden="true"><Split text="2022" chars /></p>
         </div>
         <div className="story-paras">
@@ -100,12 +105,43 @@ export default function About() {
         </ul>
       </section>
 
+      <section className="causes wrap" data-header="light" aria-labelledby="ab-causes">
+        <div className="causes-side">
+          <p className="mono">What we do</p>
+          <h2 id="ab-causes" className="ledger-head"><Split text="Our" /> <em><Split text="causes." /></em></h2>
+          <p>Legions has worked across the causes our city needs most.</p>
+        </div>
+        <ul className="causes-list">
+          {causes.map((c, i) => <li className="cause" key={c}><span className="mono">0{i + 1}</span>{c}</li>)}
+        </ul>
+      </section>
+
+      <section className="ledger wrap" data-header="light" aria-labelledby="ab-impact">
+        <div className="ledger-side">
+          <p className="mono">No spin. Just receipts.</p>
+          <h2 id="ab-impact" className="ledger-head"><Split text="Impact by" /><br /><em><Split text="the numbers." /></em></h2>
+        </div>
+        <ol className="impact-grid">
+          {impact.map((it) => (
+            <li className="impact glass glass--light" key={it.label}>
+              <a href={it.href}>
+                <strong data-value={it.n}>{it.n}</strong>{it.unit && <b className="impact-unit">{it.unit}</b>}
+                <span>{it.label}</span>
+                <Arrow dir="up-right" />
+              </a>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <Partners />
+
       <section className="depth-track" aria-labelledby="run-title">
         <div className="depth-stage">
           <div className="depth-space" aria-hidden="true">
             {tunnel.map((src, i) => (
               <figure className="depth-shot" key={src} style={{ '--x': `${[-38, 36, -34, 40, -42, 34, -36, 38, -40][i]}vw`, '--y': `${[-24, 20, 28, -26, 6, -30, 30, -4, -10][i]}vh` } as React.CSSProperties}>
-                <img src={img(src)} alt="" loading="lazy" />
+                <img src={src} alt="" loading="lazy" />
               </figure>
             ))}
           </div>
