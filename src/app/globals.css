@@ -122,19 +122,40 @@ html.lenis, html.lenis body { height: auto; }
 html.menu-open { overflow: hidden; }
 @media (max-width: 720px) { .menu-btn { display: inline-flex; } .nav-donate { display: none !important; } }
 
-/* Homepage intro */
+/* Homepage intro screen */
 .intro { display: none; }
 html.intro-on { overflow: hidden; }
-html.intro-on .intro { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; cursor: pointer; animation: intro-fallback 0s linear 6s forwards; }
+html.intro-on .intro { position: fixed; inset: 0; z-index: 200; display: block; animation: intro-fallback 0s linear 12s forwards; }
 @keyframes intro-fallback { to { visibility: hidden; } } /* if scripts never load, get out of the way */
-.intro-mark { position: absolute; width: 120px; }
-.intro-stage { display: flex; flex-direction: column; align-items: center; gap: 22px; }
-.intro-arch { position: relative; width: min(46vw, 230px); aspect-ratio: 3 / 4; clip-path: url(#arch); background: #3f0613; overflow: hidden; }
-.intro-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; filter: grayscale(.15) sepia(.25) saturate(1.1); }
-.intro-word { display: flex; font-family: var(--font-display), Georgia, serif; font-size: clamp(56px, 12vw, 148px); line-height: 1; letter-spacing: .08em; color: var(--cream); }
-.intro-mask { display: inline-block; overflow: hidden; padding: 0 .01em .06em; }
-.intro-letter { display: inline-block; }
-.intro-line { width: min(60vw, 420px); height: 1px; background: var(--rose-text); transform-origin: center; }
-.intro-tag { font-size: 13px; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; color: var(--rose-text); text-align: center; padding: 0 20px; }
-.intro-count { position: absolute; right: clamp(20px, 4vw, 56px); bottom: clamp(20px, 4vw, 48px); font-family: var(--font-display), Georgia, serif; font-size: clamp(48px, 8vw, 110px); line-height: 1; color: var(--cream); opacity: .9; font-variant-numeric: tabular-nums; }
-.intro-count::after { content: '%'; font-size: .35em; vertical-align: top; margin-left: 4px; color: var(--rose-text); }
+.intro-half { position: absolute; left: 0; right: 0; height: 50.5%; background-attachment: fixed; }
+.intro-half.top { top: 0; }
+.intro-half.bottom { bottom: 0; }
+.intro-canvas { position: absolute; inset: 0; touch-action: none; }
+.intro-content { position: absolute; left: 0; right: 0; top: 47%; display: flex; flex-direction: column; align-items: center; gap: 18px; padding: 0 20px; pointer-events: none; }
+.intro-name { margin: 0; display: flex; font-family: var(--font-display), Georgia, serif; font-weight: 400; font-size: clamp(64px, 15vw, 210px); line-height: .9; letter-spacing: .04em; }
+.intro-mask { display: inline-block; overflow: hidden; padding: 0 .005em .04em; }
+.intro-letter {
+  display: inline-block;
+  color: transparent;
+  background: url(/images/hero-legions.jpg) 0 50% / 260% auto, var(--cream);
+  -webkit-background-clip: text; background-clip: text;
+  animation: intro-pan 14s linear infinite alternate;
+  -webkit-text-stroke: 1px rgba(255, 243, 214, .55);
+}
+.intro-mask:nth-child(2) .intro-letter { background-image: url(/images/p-ramadhan.jpg); }
+.intro-mask:nth-child(3) .intro-letter { background-image: url(/images/p-beach.jpg); }
+.intro-mask:nth-child(4) .intro-letter { background-image: url(/images/p-tree.jpg); }
+.intro-mask:nth-child(5) .intro-letter { background-image: url(/images/p-ujasiri.jpg); }
+.intro-mask:nth-child(6) .intro-letter { background-image: url(/images/p-amsen.jpg); }
+@keyframes intro-pan { to { background-position: 100% 50%; } }
+.intro-rule { width: min(70vw, 520px); height: 1px; background: linear-gradient(90deg, transparent, var(--rose-text), transparent); transform-origin: center; }
+.intro-sub { margin: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 0 .5em; font-size: 13px; font-weight: 700; letter-spacing: .26em; text-transform: uppercase; color: var(--rose-text); text-align: center; }
+.intro-sub span { display: inline-block; }
+.intro-enter { pointer-events: auto; position: relative; margin-top: 18px; width: 92px; height: 92px; border-radius: 999px; border: 0; background: var(--cream); color: var(--ink); font: inherit; font-weight: 800; font-size: 14px; letter-spacing: .14em; text-transform: uppercase; cursor: pointer; transition: transform .3s cubic-bezier(.2, .8, .2, 1); }
+.intro-enter:hover { transform: scale(1.08); }
+.intro-enter:active { transform: scale(.95); }
+.intro-ring { position: absolute; inset: -10px; width: calc(100% + 20px); height: calc(100% + 20px); transform: rotate(-90deg); }
+.intro-ring circle { fill: none; stroke: var(--rose-text); stroke-width: 1.5; stroke-dasharray: 176; stroke-dashoffset: 176; }
+.intro-skip { position: absolute; right: clamp(16px, 3vw, 40px); top: clamp(16px, 3vw, 36px); background: none; border: 1px solid rgba(255, 243, 214, .4); color: var(--cream); font: inherit; font-size: 13px; font-weight: 600; letter-spacing: .08em; padding: 10px 16px; border-radius: 999px; cursor: pointer; min-height: 44px; }
+.intro-skip:hover { background: rgba(255, 243, 214, .1); }
+@media (max-width: 720px) { .intro-content { top: 46%; } .intro-sub { font-size: 11px; letter-spacing: .2em; } .intro-enter { width: 84px; height: 84px; } }

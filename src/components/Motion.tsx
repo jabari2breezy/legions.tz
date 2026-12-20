@@ -33,9 +33,11 @@ export default function Motion() {
       })
 
       ctx = gsap.context(() => {
-        const introDelay = document.documentElement.classList.contains('intro-on') ? 3.4 : 0
-        gsap.from('[data-hero-in]', { delay: introDelay + 0.15, y: 50, autoAlpha: 0, duration: 1.2, stagger: 0.12, ease: 'power3.out' })
-        gsap.from('[data-shield]', { delay: introDelay, y: 80, scale: 0.9, rotate: -2, autoAlpha: 0, duration: 1.6, ease: 'expo.out' })
+        const introOn = document.documentElement.classList.contains('intro-on')
+        const introDelay = 0
+        const heroIn = gsap.from('[data-hero-in]', { paused: introOn, delay: introDelay + 0.15, y: 50, autoAlpha: 0, duration: 1.2, stagger: 0.12, ease: 'power3.out' })
+        const shieldIn = gsap.from('[data-shield]', { paused: introOn, delay: introDelay, y: 80, scale: 0.9, rotate: -2, autoAlpha: 0, duration: 1.6, ease: 'expo.out' })
+        if (introOn) window.addEventListener('intro:done', () => { heroIn.play(); shieldIn.play() }, { once: true })
 
         // Headings rise out of a mask as they enter.
         gsap.utils.toArray<HTMLElement>('h2').forEach((el) => {
