@@ -83,3 +83,14 @@ html.lenis, html.lenis body { height: auto; }
 .proj-arrow { font-size: 40px; transition: transform .3s; }
 .proj-row:hover .proj-arrow { transform: translateX(10px); }
 @media (max-width: 760px) { .proj-row { grid-template-columns: 1fr; } .proj-arrow { display: none; } }
+
+/* Scroll story: one sentence at a time, centred, words light up with scroll */
+.story { position: relative; padding: 120px clamp(20px, 6vw, 96px); display: flex; flex-direction: column; gap: 56px; align-items: center; text-align: center; }
+.story-line { margin: 0; max-width: 980px; font-family: var(--font-display), Georgia, serif; font-size: clamp(32px, 5vw, 72px); line-height: 1.12; color: var(--cream); }
+.story-line .w { display: inline-block; white-space: pre; }
+.story-line .a { color: var(--rose-text); }
+.story-progress { display: none; }
+.story.is-live { height: 100vh; height: 100svh; padding: 0 clamp(20px, 6vw, 96px); justify-content: center; }
+.story.is-live .story-line { position: absolute; inset: 0; margin: auto; height: fit-content; width: min(980px, calc(100% - 40px)); visibility: hidden; }
+.story.is-live .story-line .w { will-change: opacity, transform; }
+.story.is-live .story-progress { display: block; position: absolute; left: clamp(20px, 6vw, 96px); right: clamp(20px, 6vw, 96px); bottom: 48px; height: 2px; background: var(--rose-text); opacity: .6; transform: scaleX(0); transform-origin: left; }

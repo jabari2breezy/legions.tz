@@ -1,5 +1,6 @@
 import Nav from '@/components/Nav'
 import FooterRow from '@/components/FooterRow'
+import ScrollStory from '@/components/ScrollStory'
 
 export default function HomePage() {
   return (
@@ -30,6 +31,8 @@ export default function HomePage() {
 </div>
 <img src="/images/mark-cream.png" alt="" className="hide-sm" style={{ position: "absolute", right: "clamp(20px, 5vw, 72px)", bottom: "40px", width: "120px", height: "111px", opacity: ".95" }} />
 </header>
+
+<ScrollStory />
 
 <section id="who" className="cream" style={{ position: "relative", color: "#5a0f24", padding: "120px clamp(20px, 5vw, 72px) 110px" }}>
 <div data-rise style={{ maxWidth: "780px", margin: "0 auto", textAlign: "center", display: "flex", flexDirection: "column", alignItems: "center", gap: "28px" }}>
