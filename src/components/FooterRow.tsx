@@ -8,6 +8,7 @@ export default function FooterRow() {
       <span className="footer-links">
         <a className="lk" href="/">Home</a>
         <a className="lk" href="/about">Who we are</a>
+        <a className="lk" href="/projects">Projects</a>
         <a className="lk" href="/ramadhan-project">Ramadhan Project</a>
         <a className="lk" href="https://instagram.com/legions.tz" style={{ fontWeight: 700 }}>@legions.tz</a>
       </span>

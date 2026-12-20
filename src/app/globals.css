@@ -62,3 +62,24 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 
 html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }
+
+/* Duotone for raw photos: darks to wine, lights to blush */
+.duo { position: relative; overflow: hidden; background: #f6cdd6; isolation: isolate; }
+.duo img { width: 100%; height: 100%; object-fit: cover; display: block; filter: grayscale(1) contrast(1.1); mix-blend-mode: multiply; transition: transform .8s cubic-bezier(.2, .8, .2, 1); }
+.duo::after { content: ''; position: absolute; inset: 0; background: #3f0613; mix-blend-mode: lighten; pointer-events: none; }
+
+/* Sideways photo strip */
+.gallery { display: flex; gap: 18px; overflow-x: auto; padding: 0 clamp(20px, 5vw, 72px) 18px; scroll-snap-type: x mandatory; scrollbar-color: var(--blush) transparent; }
+.gallery-item { flex: none; width: clamp(240px, 26vw, 380px); aspect-ratio: 4 / 5; border-radius: 22px; scroll-snap-align: start; }
+.gallery-item.wide { width: clamp(300px, 42vw, 620px); }
+.gallery-item:hover img { transform: scale(1.05); }
+
+.story-row { display: grid; grid-template-columns: 80px minmax(0, 1fr); gap: 24px; }
+@media (max-width: 640px) { .story-row { grid-template-columns: 1fr; } }
+
+/* Projects list rows */
+.proj-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr) auto; gap: clamp(24px, 4vw, 64px); align-items: center; padding: 40px 0; border-top: 1px solid rgba(90, 15, 36, .2); }
+.proj-row:last-child { border-bottom: 1px solid rgba(90, 15, 36, .2); }
+.proj-arrow { font-size: 40px; transition: transform .3s; }
+.proj-row:hover .proj-arrow { transform: translateX(10px); }
+@media (max-width: 760px) { .proj-row { grid-template-columns: 1fr; } .proj-arrow { display: none; } }

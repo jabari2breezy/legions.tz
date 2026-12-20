@@ -3,9 +3,8 @@ const nextConfig = {
   transpilePackages: ['three'],
   async redirects() {
     return [
-      { source: '/projects', destination: '/#work', permanent: false },
-      { source: '/what-we-do', destination: '/#work', permanent: false },
-      { source: '/what-we-do/:slug', destination: '/#work', permanent: false },
+      { source: '/what-we-do', destination: '/projects', permanent: false },
+      { source: '/what-we-do/:slug', destination: '/projects/:slug', permanent: false },
       { source: '/get-involved', destination: '/#involved', permanent: false },
       { source: '/get-involved/donate', destination: '/#give', permanent: false },
       { source: '/ramadhan', destination: '/ramadhan-project', permanent: false },

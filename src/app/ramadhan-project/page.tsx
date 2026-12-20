@@ -45,11 +45,11 @@ export default function RamadhanProjectPage() {
 <h2 style={{ margin: "0 0 30px", display: "inline-block", paddingBottom: "14px", borderBottom: "2px solid #5a0f24", fontFamily: "var(--font-display), Georgia, serif", fontWeight: "400", fontSize: "clamp(44px, 5.4vw, 72px)", lineHeight: "1" }}>THE PLAN</h2>
 <p style={{ margin: "0 0 26px", fontSize: "18px", lineHeight: "1.6", fontWeight: "300" }}>This Ramadhan, we aim to reach families, orphans and schoolchildren through five projects:</p>
 <ul style={{ margin: "0 0 30px", padding: "0", listStyle: "none", display: "flex", flexDirection: "column", gap: "14px", fontSize: "18px", lineHeight: "1.5", fontWeight: "300" }}>
-<li>– <strong style={{ fontWeight: "700" }}>Family Ration Packages:</strong> food for 300 families in need</li>
-<li>– <strong style={{ fontWeight: "700" }}>Orphanage Iftar:</strong> a shared iftar for orphans across Dar es Salaam</li>
-<li>– <strong style={{ fontWeight: "700" }}>Harvest for Hope:</strong> a school farm feeding over 2,300 children at Charambe Primary</li>
-<li>– <strong style={{ fontWeight: "700" }}>Water Well:</strong> clean water for a community in Mkuranga (funded)</li>
-<li>– <strong style={{ fontWeight: "700" }}>Afya Jamii:</strong> first-aid and CPR training for orphanage caretakers (funded)</li>
+<li>– <a href="/ramadhan-project/family-ration-packages" style={{ fontWeight: "700", textUnderlineOffset: "4px" }}>Family Ration Packages</a>: food for 300 families in need</li>
+<li>– <a href="/ramadhan-project/orphanage-iftar" style={{ fontWeight: "700", textUnderlineOffset: "4px" }}>Orphanage Iftar</a>: a shared iftar for orphans across Dar es Salaam</li>
+<li>– <a href="/ramadhan-project/harvest-for-hope" style={{ fontWeight: "700", textUnderlineOffset: "4px" }}>Harvest for Hope</a>: a school farm feeding over 2,300 children at Charambe Primary</li>
+<li>– <a href="/ramadhan-project/water-well" style={{ fontWeight: "700", textUnderlineOffset: "4px" }}>Water Well</a>: clean water for a community in Mkuranga (funded)</li>
+<li>– <a href="/ramadhan-project/afya-jamii" style={{ fontWeight: "700", textUnderlineOffset: "4px" }}>Afya Jamii</a>: first-aid and CPR training for orphanage caretakers (funded)</li>
 </ul>
 <p style={{ margin: "0", fontSize: "18px", lineHeight: "1.6", fontWeight: "300" }}>Together, we can turn a month of giving into lasting change.<br /><strong style={{ fontWeight: "700" }}>– Legions Club</strong></p>
 </article>
@@ -63,6 +63,7 @@ export default function RamadhanProjectPage() {
 <div data-rise style={{ maxWidth: "760px", margin: "0 auto", display: "flex", flexDirection: "column", alignItems: "center", gap: "26px" }}>
 <p style={{ margin: "0", fontSize: "13px", fontWeight: "700", letterSpacing: ".22em", textTransform: "uppercase", color: "#f3b9c9" }}>Project 01 · Family Ration Packages</p>
 <h2 style={{ margin: "0", fontFamily: "var(--font-display), Georgia, serif", fontWeight: "400", fontSize: "clamp(48px, 6.2vw, 88px)", lineHeight: ".98" }}>FOOD<br />DISTRIBUTION</h2>
+<a className="lk" href="/ramadhan-project/family-ration-packages" style={{ alignSelf: "flex-start", fontWeight: "700", fontSize: "16px", textDecoration: "underline", textUnderlineOffset: "6px", opacity: 1 }}>Read more about Family Ration Packages →</a>
 <p style={{ margin: "0", fontSize: "clamp(19px, 2vw, 24px)", lineHeight: "1.45" }}>A <strong>tradition</strong> of every Ramadhan Project, our food distribution brings <strong>relief</strong> when families need it most.</p>
 <p style={{ margin: "0", fontSize: "clamp(19px, 2vw, 24px)", lineHeight: "1.45" }}>This year, we aim to provide food packages to <strong>300 households</strong>, so they can enjoy the <strong>blessed month</strong> together.</p>
 <div style={{ display: "flex", alignItems: "center", gap: "20px", marginTop: "10px" }}><span style={{ fontSize: "30px", fontWeight: "700" }}>Goal:</span><span style={{ fontSize: "30px", fontWeight: "300" }}>TZS</span>
@@ -98,6 +99,7 @@ export default function RamadhanProjectPage() {
 <div style={{ position: "relative", padding: "40px clamp(24px, 4vw, 48px) 48px", display: "flex", flexDirection: "column", gap: "20px" }}>
 <p style={{ margin: "0", fontSize: "13px", fontWeight: "700", letterSpacing: ".22em", textTransform: "uppercase", color: "#f3b9c9" }}>Project 02</p>
 <h2 style={{ margin: "0", fontFamily: "var(--font-display), Georgia, serif", fontWeight: "400", fontSize: "clamp(44px, 5vw, 72px)", lineHeight: ".98" }}>ORPHANAGE<br />IFTAR</h2>
+<a className="lk" href="/ramadhan-project/orphanage-iftar" style={{ alignSelf: "flex-start", fontWeight: "700", fontSize: "16px", textDecoration: "underline", textUnderlineOffset: "6px", opacity: 1 }}>Read more about Orphanage Iftar →</a>
 <p style={{ margin: "0", fontSize: "18px", lineHeight: "1.55" }}>We aim to host an iftar for children from orphanages across <strong>Dar es Salaam</strong>: a chance to break the fast together, <strong>share a meal</strong>, and remind every child that they are not alone.</p>
 <div style={{ display: "flex", alignItems: "center", gap: "18px" }}><span style={{ fontSize: "26px", fontWeight: "700" }}>Goal:</span><span style={{ fontSize: "26px", fontWeight: "300" }}>TZS</span><div data-badge style={{ position: "relative", width: "112px", height: "112px", display: "grid", placeItems: "center" }}><svg viewBox="0 0 100 100" aria-hidden="true" style={{ position: "absolute", inset: "0", width: "100%", height: "100%", filter: "drop-shadow(0 10px 16px rgba(30,0,8,.4))" }}><rect x="14" y="14" width="72" height="72" rx="5" fill="#d693ae" /><circle cx="50" cy="50" r="45" fill="#d693ae" /></svg><span style={{ position: "relative", fontSize: "30px", fontWeight: "700", color: "#5a0f24" }}>3.7M</span></div></div>
 </div>
@@ -107,6 +109,7 @@ export default function RamadhanProjectPage() {
 <div style={{ position: "relative", padding: "40px clamp(24px, 4vw, 48px) 48px", display: "flex", flexDirection: "column", gap: "18px" }}>
 <p style={{ margin: "0", fontSize: "13px", fontWeight: "700", letterSpacing: ".22em", textTransform: "uppercase", color: "#f3b9c9" }}>Project 03</p>
 <h2 style={{ margin: "0", fontFamily: "var(--font-display), Georgia, serif", fontWeight: "400", fontSize: "clamp(44px, 5vw, 72px)", lineHeight: ".98" }}>HARVEST<br />FOR HOPE</h2>
+<a className="lk" href="/ramadhan-project/harvest-for-hope" style={{ alignSelf: "flex-start", fontWeight: "700", fontSize: "16px", textDecoration: "underline", textUnderlineOffset: "6px", opacity: 1 }}>Read more about Harvest for Hope →</a>
 <p style={{ margin: "0", fontSize: "18px", lineHeight: "1.55" }}>At Charambe Primary School, only <strong>800 of 4,000</strong> students can afford lunch. A lack of protein stunts a child’s ability to <strong>learn</strong>, feeding a cycle of poverty.</p>
 <p style={{ margin: "0", fontSize: "18px", lineHeight: "1.55" }}>We are building a <strong>300 m² garden</strong> at the school, growing crops like <strong>beans</strong> to provide much-needed protein. In the future, we hope to <strong>expand</strong> it even further.</p>
 <div style={{ display: "flex", alignItems: "center", gap: "18px" }}><span style={{ fontSize: "26px", fontWeight: "700" }}>Goal:</span><span style={{ fontSize: "26px", fontWeight: "300" }}>TZS</span><div data-badge style={{ position: "relative", width: "112px", height: "112px", display: "grid", placeItems: "center" }}><svg viewBox="0 0 100 100" aria-hidden="true" style={{ position: "absolute", inset: "0", width: "100%", height: "100%", filter: "drop-shadow(0 10px 16px rgba(30,0,8,.4))" }}><rect x="14" y="14" width="72" height="72" rx="5" fill="#d693ae" /><circle cx="50" cy="50" r="45" fill="#d693ae" /></svg><span style={{ position: "relative", fontSize: "30px", fontWeight: "700", color: "#5a0f24" }}>1.8M</span></div></div>
@@ -122,6 +125,7 @@ export default function RamadhanProjectPage() {
 <div style={{ position: "relative", padding: "40px clamp(24px, 4vw, 48px) 48px", display: "flex", flexDirection: "column", gap: "20px" }}>
 <p style={{ margin: "0", fontSize: "13px", fontWeight: "700", letterSpacing: ".22em", textTransform: "uppercase", color: "#f3b9c9" }}>Project 04 · Travelport × Rotaract Club of Kairuki</p>
 <h2 style={{ margin: "0", fontFamily: "var(--font-display), Georgia, serif", fontWeight: "400", fontSize: "clamp(44px, 5vw, 72px)", lineHeight: ".98" }}>WELL<br />PROJECT</h2>
+<a className="lk" href="/ramadhan-project/water-well" style={{ alignSelf: "flex-start", fontWeight: "700", fontSize: "16px", textDecoration: "underline", textUnderlineOffset: "6px", opacity: 1 }}>Read more about the Water Well →</a>
 <p style={{ margin: "0", fontSize: "18px", lineHeight: "1.55" }}>Millions in Tanzania remain affected by water scarcity, with the support available being nowhere near enough.</p>
 <p style={{ margin: "0", fontSize: "18px", lineHeight: "1.55" }}>Together with <strong>Travelport</strong> and <strong>Rotaract Club of Kairuki</strong>, in collaboration with <strong>Ar-Rahmaan Foundation</strong>, a well is being constructed in Mkuranga to quench the pain of the local community.</p>
 <div style={{ display: "flex", alignItems: "center", gap: "18px" }}><div style={{ position: "relative", width: "96px", height: "96px", display: "grid", placeItems: "center" }}><svg viewBox="0 0 100 100" aria-hidden="true" style={{ position: "absolute", inset: "0", width: "100%", height: "100%" }}><rect x="14" y="14" width="72" height="72" rx="5" fill="#d693ae" /><circle cx="50" cy="50" r="45" fill="#d693ae" /><path d="M31 51 L44 63 L69 37" fill="none" stroke="#5a0f24" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round" /></svg></div><span style={{ fontSize: "30px", fontWeight: "800", lineHeight: "1" }}>Fully<br />Funded</span></div>
@@ -130,6 +134,7 @@ export default function RamadhanProjectPage() {
 <article data-rise className="wine2" style={{ position: "relative", borderRadius: "28px", overflow: "hidden", minHeight: "740px", padding: "64px clamp(24px, 4vw, 56px)", display: "flex", flexDirection: "column", justifyContent: "center", alignItems: "center", textAlign: "center", gap: "24px", border: "1px solid rgba(255,243,214,.14)" }}>
 <p style={{ margin: "0", fontSize: "13px", fontWeight: "700", letterSpacing: ".22em", textTransform: "uppercase", color: "#f3b9c9" }}>Project 05 · With Travelport Tanzania</p>
 <h2 style={{ margin: "0", fontFamily: "var(--font-display), Georgia, serif", fontWeight: "400", fontSize: "clamp(44px, 5vw, 72px)", lineHeight: "1" }}>AFYA JAMII</h2>
+<a className="lk" href="/ramadhan-project/afya-jamii" style={{ alignSelf: "flex-start", fontWeight: "700", fontSize: "16px", textDecoration: "underline", textUnderlineOffset: "6px", opacity: 1 }}>Read more about Afya Jamii →</a>
 <p style={{ margin: "0", fontSize: "19px", lineHeight: "1.5" }}>Across Dar es Salaam, basic medical <strong>emergency training</strong> is severely lacking across schools and orphanages.</p>
 <p style={{ margin: "0", fontSize: "19px", lineHeight: "1.5" }}>Together with Travelport Tanzania, a full-day first aid workshop is organized for the caretakers of select orphanages.</p>
 <p style={{ margin: "0", fontSize: "19px", lineHeight: "1.5" }}>With these skills, they could save lives when it matters most.</p>
