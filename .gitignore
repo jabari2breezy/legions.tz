@@ -31,3 +31,4 @@ next-env.d.ts
 
 # archived old site
 /_old
+/.claude/launch.json

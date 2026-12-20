@@ -1,45 +1,20 @@
 import type { Metadata } from 'next'
-import SignupForm from '@/components/SignupForm'
+import FormPage from '@/components/FormPage'
 import { readContent } from '@/lib/content'
-import { MotionHeading } from '@/components/PageMotion'
 
 export const metadata: Metadata = {
   title: 'Volunteer',
-  description:
-    'Sign up to volunteer with Legions Club in Dar es Salaam. Your details go straight into the volunteer sheet.',
+  description: 'Sign up to volunteer with Legions in Dar es Salaam.',
 }
 
 export default function VolunteerPage() {
-  const content = readContent()
-  const volunteer = content.volunteer
-
+  const v = readContent().volunteer
   return (
-    <>
-      <section className="page-banner">
-        <div className="container page-banner-content">
-          <MotionHeading>
-            <span className="label" data-scroll-title>
-              Volunteer
-            </span>
-            <h1 className="page-title">{volunteer.title}</h1>
-          </MotionHeading>
-          <p className="page-subtitle">{volunteer.intro}</p>
-        </div>
-      </section>
-
-      <section className="section" style={{ paddingTop: '2rem' }}>
-        <div className="container">
-          <div className="volunteer-page-layout">
-            <SignupForm
-              type="volunteer"
-              source="volunteer page"
-              heading={volunteer.formHeading}
-              description={volunteer.formBody}
-              submitLabel="Sign up to volunteer"
-            />
-          </div>
-        </div>
-      </section>
-    </>
+    <FormPage
+      eyebrow="Volunteer"
+      title={v.title}
+      intro={v.intro}
+      form={{ type: 'volunteer', source: 'volunteer page', heading: v.formHeading, description: v.formBody, submitLabel: 'Sign up to volunteer' }}
+    />
   )
 }

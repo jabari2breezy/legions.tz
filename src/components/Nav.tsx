@@ -1,84 +1,24 @@
-'use client'
+type Page = 'home' | 'about' | 'lrp' | 'form'
 
-import Image from 'next/image'
-import Link from 'next/link'
-import { usePathname } from 'next/navigation'
-import { useState } from 'react'
+const linkBase: React.CSSProperties = {}
+const current: React.CSSProperties = { opacity: 1, textDecoration: 'underline', textUnderlineOffset: '6px' }
 
-const links = [
-  { href: '/', label: 'Home' },
-  { href: '/about', label: 'Who We Are' },
-  { href: '/what-we-do', label: 'What We Do' },
-  { href: '/get-involved', label: 'Get Involved' },
-]
-
-export default function Nav({ brandLine }: { brandLine: string }) {
-  const pathname = usePathname()
-  const [open, setOpen] = useState(false)
-
-  const isActive = (href: string) => {
-    if (href === '/') return pathname === '/'
-    return pathname.startsWith(href)
-  }
-
+export default function Nav({ current: page }: { current: Page }) {
+  const onHome = page === 'home'
+  const giveHref = onHome || page === 'lrp' ? '#give' : '/#give'
   return (
-    <header className="nav-header">
-      <nav className="nav-inner container">
-        <Link href="/" className="nav-logo">
-          <Image
-            src="/logo.png"
-            alt="Legions"
-            width={40}
-            height={40}
-            className="nav-logo-image"
-            priority
-          />
-          <span className="nav-wordmark">LEGIONS</span>
-        </Link>
-        <span className="nav-brandline">{brandLine}</span>
-
-        <div className="nav-links">
-          {links.map(({ href, label }) => (
-            <Link
-              key={href}
-              href={href}
-              className={`nav-link${isActive(href) ? ' active' : ''}`}
-            >
-              {label}
-            </Link>
-          ))}
-        </div>
-
-        <Link href="/get-involved/volunteer" className="nav-cta">
-          Volunteer
-        </Link>
-
-        <button
-          className="nav-toggle"
-          onClick={() => setOpen(!open)}
-          aria-expanded={open}
-          aria-label="Toggle navigation"
-        >
-          <span />
-          <span />
-          <span />
-        </button>
-      </nav>
-
-      {open && (
-        <div className="nav-mobile">
-          {links.map(({ href, label }) => (
-            <Link
-              key={href}
-              href={href}
-              className="nav-mobile-link"
-              onClick={() => setOpen(false)}
-            >
-              {label}
-            </Link>
-          ))}
-        </div>
-      )}
-    </header>
+    <nav aria-label="Main" className="site-nav">
+      <a href="/" className="btn nav-brand">
+        <img src="/images/mark-cream.png" alt="" width={46} height={43} />
+        <span>LEGIONS</span>
+      </a>
+      <div className="nav-links">
+        <a className="lk hide-sm" href="/about" aria-current={page === 'about' ? 'page' : undefined} style={page === 'about' ? current : linkBase}>Who we are</a>
+        <a className="lk hide-sm" href={onHome ? '#work' : '/#work'}>What we do</a>
+        <a className="lk hide-sm" href="/ramadhan-project" aria-current={page === 'lrp' ? 'page' : undefined} style={page === 'lrp' ? current : linkBase}>Ramadhan Project</a>
+        <a className="lk hide-sm" href={onHome ? '#involved' : '/#involved'}>Get involved</a>
+        <a className="btn btn-c nav-donate" href={giveHref}>Donate</a>
+      </div>
+    </nav>
   )
 }
