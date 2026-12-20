@@ -55,7 +55,7 @@ export default function Motion() {
         })
         // Impact numbers count up.
         gsap.utils.toArray<HTMLElement>('[data-count]').forEach((el) => {
-          const text = el.textContent ?? ''
+          const text = (el.dataset.countText ??= el.textContent ?? '')
           const m = text.match(/[\d,]+(\.\d+)?/)
           if (!m) return
           const target = parseFloat(m[0].replace(/,/g, ''))
@@ -100,6 +100,7 @@ export default function Motion() {
     }
 
     const stop = () => {
+      document.querySelectorAll<HTMLElement>('[data-count]').forEach((el) => { if (el.dataset.countText) el.textContent = el.dataset.countText })
       document.querySelectorAll<HTMLAnchorElement>('a[href^="#"]').forEach((a) => a.removeEventListener('click', onAnchor))
       mm?.revert(); mm = null
       ctx?.revert(); ctx = null

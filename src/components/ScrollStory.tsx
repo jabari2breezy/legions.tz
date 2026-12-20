@@ -29,7 +29,7 @@ export default function ScrollStory() {
       const ctx = gsap.context(() => {
         const items = gsap.utils.toArray<HTMLElement>('.story-line', el)
         const tl = gsap.timeline({
-          scrollTrigger: { trigger: el, start: 'top top', end: () => '+=' + items.length * window.innerHeight * 0.9, pin: true, scrub: 0.8, invalidateOnRefresh: true },
+          scrollTrigger: { trigger: el, start: 'top top', end: () => '+=' + items.length * window.innerHeight * 0.9, pin: true, scrub: 0.8, invalidateOnRefresh: true, refreshPriority: 1 },
         })
         items.forEach((line, i) => {
           const words = line.querySelectorAll('.w')
@@ -40,6 +40,10 @@ export default function ScrollStory() {
         })
         gsap.to(el.querySelector('.story-progress'), { scaleX: 1, ease: 'none', scrollTrigger: { trigger: el, start: 'top top', end: () => '+=' + items.length * window.innerHeight * 0.9, scrub: true } })
       }, el)
+      // The pin adds scroll height above later sections, so re-measure everything below it
+      // (otherwise the impact numbers count up off-screen before you reach them).
+      ScrollTrigger.sort()
+      ScrollTrigger.refresh()
       revert = () => { ctx.revert(); el.classList.remove('is-live') }
     })()
     return () => { dead = true; revert?.() }
