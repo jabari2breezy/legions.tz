@@ -108,11 +108,9 @@ export const projects: ProjectData[] = [
     ],
     images: [
       ...Array.from(
-        { length: 4 },
+        { length: 6 },
         (_, i) => `/projects/beach-cleanup/beach-cleanup-${i + 1}.jpg`
       ),
-      '/projects/beach-cleanup/beach-cleanup-5.png',
-      '/projects/beach-cleanup/beach-cleanup-6.png',
     ],
     layout: 'horizontal',
   },
