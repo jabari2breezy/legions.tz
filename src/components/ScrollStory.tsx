@@ -50,6 +50,8 @@ export default function ScrollStory() {
   }, [])
 
   return (
+    // The wrapper belongs to React; the scroll pin wraps the section inside it, so leaving the page never breaks.
+    <div>
     <section ref={root} className="story wine" aria-label="What Legions is">
       {lines.map((l) => (
         <p key={l} className="story-line">
@@ -60,5 +62,6 @@ export default function ScrollStory() {
       ))}
       <div className="story-progress" aria-hidden="true" />
     </section>
+    </div>
   )
 }

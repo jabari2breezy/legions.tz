@@ -1,3 +1,4 @@
+import NavMenu from '@/components/NavMenu'
 type Page = 'home' | 'about' | 'lrp' | 'projects' | 'form'
 
 const linkBase: React.CSSProperties = {}
@@ -18,16 +19,7 @@ export default function Nav({ current: page }: { current: Page }) {
         <a className="lk hide-sm" href="/ramadhan-project" aria-current={page === 'lrp' ? 'page' : undefined} style={page === 'lrp' ? current : linkBase}>Ramadhan Project</a>
         <a className="lk hide-sm" href={onHome ? '#involved' : '/#involved'}>Get involved</a>
         <a className="btn btn-c nav-donate" href={giveHref}>Donate</a>
-        <details className="nav-menu">
-          <summary aria-label="Menu"><span /><span /></summary>
-          <div className="nav-sheet">
-            <a href="/about">Who we are</a>
-            <a href="/projects">Projects</a>
-            <a href="/ramadhan-project">Ramadhan Project</a>
-            <a href={onHome ? '#involved' : '/#involved'}>Get involved</a>
-            <a href="/get-involved/volunteer">Volunteer</a>
-          </div>
-        </details>
+        <NavMenu onHome={onHome} giveHref={giveHref} />
       </div>
     </nav>
   )

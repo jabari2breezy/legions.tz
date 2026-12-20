@@ -1,10 +1,12 @@
 import Nav from '@/components/Nav'
 import FooterRow from '@/components/FooterRow'
 import ScrollStory from '@/components/ScrollStory'
+import Intro from '@/components/Intro'
 
 export default function HomePage() {
   return (
     <>
+<Intro />
 <header id="top" className="wine" style={{ position: "relative", minHeight: "900px", padding: "28px clamp(20px, 5vw, 72px) 96px" }}>
 <Nav current="home" />
 
@@ -48,6 +50,7 @@ export default function HomePage() {
 </div>
 </section>
 
+<div>
 <section id="work" data-hpin className="cream" style={{ color: "#5a0f24", padding: "130px clamp(20px, 5vw, 72px)" }}>
 <div style={{ maxWidth: "1296px", margin: "0 auto" }}>
 <div data-rise style={{ display: "flex", justifyContent: "space-between", alignItems: "end", gap: "32px", flexWrap: "wrap", marginBottom: "56px" }}>
@@ -64,6 +67,7 @@ export default function HomePage() {
 </div>
 <div style={{ maxWidth: "1296px", margin: "48px auto 0", textAlign: "center" }}><a className="btn btn-w" href="/projects" style={{ background: "#5a0f24", color: "#fff3d6", padding: "16px 30px", borderRadius: "999px", fontWeight: "700", minHeight: "52px", display: "inline-flex", alignItems: "center" }}>See every project →</a></div>
 </section>
+</div>
 
 <section id="lrp" className="wine2" style={{ position: "relative", padding: "120px clamp(20px, 5vw, 72px)" }}>
 <span aria-hidden="true" style={{ position: "absolute", right: "-30px", top: "-40px", fontFamily: "var(--font-arabic), serif", fontSize: "300px", lineHeight: "1", color: "#e9a9bd", opacity: ".18" }}>رمضان</span>

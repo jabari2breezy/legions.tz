@@ -19,7 +19,11 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${display.variable} ${body.variable} ${arabic.variable}`}>
+    <html lang="en" className={`${display.variable} ${body.variable} ${arabic.variable}`} suppressHydrationWarning>
+      <head>
+        {/* Homepage intro plays once per visit, never with reduced motion. Decided before paint so nothing flashes. */}
+        <script dangerouslySetInnerHTML={{ __html: "try{if(location.pathname==='/'&&!sessionStorage.getItem('legions-intro')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('intro-on')}catch(e){}" }} />
+      </head>
       <body>
         <svg width="0" height="0" aria-hidden="true" style={{ position: 'absolute' }}>
           <defs>
