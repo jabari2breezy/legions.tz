@@ -136,20 +136,7 @@ html.intro-on .intro { position: fixed; inset: 0; z-index: 200; display: block; 
 .intro-content { position: absolute; left: 0; right: 0; top: 47%; display: flex; flex-direction: column; align-items: center; gap: 18px; padding: 0 20px; pointer-events: none; }
 .intro-name { margin: 0; display: flex; font-family: var(--font-display), Georgia, serif; font-weight: 400; font-size: clamp(64px, 15vw, 210px); line-height: .9; letter-spacing: .04em; }
 .intro-mask { display: inline-block; overflow: hidden; padding: 0 .005em .04em; }
-.intro-letter {
-  display: inline-block;
-  color: transparent;
-  background: url(/images/hero-legions.jpg) 0 50% / 260% auto, var(--cream);
-  -webkit-background-clip: text; background-clip: text;
-  animation: intro-pan 14s linear infinite alternate;
-  -webkit-text-stroke: 1px rgba(255, 243, 214, .55);
-}
-.intro-mask:nth-child(2) .intro-letter { background-image: url(/images/p-ramadhan.jpg); }
-.intro-mask:nth-child(3) .intro-letter { background-image: url(/images/p-beach.jpg); }
-.intro-mask:nth-child(4) .intro-letter { background-image: url(/images/p-tree.jpg); }
-.intro-mask:nth-child(5) .intro-letter { background-image: url(/images/p-ujasiri.jpg); }
-.intro-mask:nth-child(6) .intro-letter { background-image: url(/images/p-amsen.jpg); }
-@keyframes intro-pan { to { background-position: 100% 50%; } }
+.intro-letter { display: inline-block; color: #fff; }
 .intro-rule { width: min(70vw, 520px); height: 1px; background: linear-gradient(90deg, transparent, var(--rose-text), transparent); transform-origin: center; }
 .intro-sub { margin: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 0 .5em; font-size: 13px; font-weight: 700; letter-spacing: .26em; text-transform: uppercase; color: var(--rose-text); text-align: center; }
 .intro-sub span { display: inline-block; }
