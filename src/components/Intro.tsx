@@ -121,7 +121,7 @@ export default function Intro() {
 
     Promise.all([
       import('gsap'),
-      new Promise<HTMLImageElement>((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = '/images/mark-cream.png' }),
+      new Promise<HTMLImageElement>((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = '/images/mark-cream-hd.png' }),
     ]).then(([{ gsap }, img]) => {
       if (!alive) return
       build(img)
@@ -178,7 +178,7 @@ export default function Intro() {
       <div className="intro-half top wine" />
       <div className="intro-half bottom wine" />
       <canvas ref={canvas} className="intro-canvas" aria-hidden="true" />
-      <img className="intro-logo" src="/images/mark-cream.png" alt="" aria-hidden="true" />
+      <img className="intro-logo" src="/images/mark-cream-hd.png" alt="" aria-hidden="true" />
       <span className="intro-flash" aria-hidden="true" />
       <div className="intro-content">
         <h2 className="intro-name" aria-label="Legions">
