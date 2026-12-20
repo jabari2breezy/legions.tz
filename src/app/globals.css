@@ -83,3 +83,56 @@ html.lenis, html.lenis body { height: auto; }
 .proj-arrow { font-size: 40px; transition: transform .3s; }
 .proj-row:hover .proj-arrow { transform: translateX(10px); }
 @media (max-width: 760px) { .proj-row { grid-template-columns: 1fr; } .proj-arrow { display: none; } }
+
+/* ---------- Motion layer ---------- */
+/* Before motion starts, hide only what animates in on load; removed by JS or after 2.5s. */
+.motion-pending [data-split-lines], .motion-pending [data-hero-in], .motion-pending [data-hero-photo], .motion-pending .site-nav, .motion-pending [data-shield] { opacity: 0; }
+
+.site { overflow: clip; } /* clip, not hidden, so sticky cards still work */
+.split-line { padding-bottom: .06em; }
+[data-count] { font-variant-numeric: tabular-nums; }
+
+[data-underline] { position: relative; white-space: nowrap; }
+.u-line { position: absolute; left: 0; right: 0; bottom: -.08em; height: 2px; background: var(--rose-text); transform-origin: left center; pointer-events: none; }
+
+[data-deepen] { isolation: isolate; position: relative; }
+.deepen-veil { position: absolute; inset: 0; z-index: -1; background: #1f0208; opacity: 0; pointer-events: none; }
+
+/* Pillar arrows: nudge on hover where hover exists, on press everywhere */
+[data-arrow] { display: inline-block; transition: transform .35s cubic-bezier(.2, .8, .2, 1); }
+@media (hover: hover) { [data-pillar]:hover [data-arrow] { transform: translateX(6px); } }
+[data-pillar]:active [data-arrow] { transform: translateX(6px); }
+[data-pillar]:active { transform: scale(.985); }
+[data-card]:active { transform: scale(.985); }
+
+/* Project photo zoom: slow, desktop hover only */
+@media (hover: hover) { .card img { transition-duration: 1.2s; } }
+
+/* Phone card stack: each card sticks and the next slides over it */
+.card-stack { display: flex !important; flex-direction: column; gap: 28px; }
+.card-stack > * { position: sticky; top: calc(84px + var(--i, 0) * 10px); background: #f9edcf url(/images/bg-cream.jpg) center / cover; border-radius: 24px; padding: 14px 14px 22px; box-shadow: 0 -10px 30px rgba(60, 5, 20, .12); transform-origin: center top; }
+
+/* Custom cursor (desktop, added by JS) */
+.cursor { position: fixed; left: 0; top: 0; z-index: 90; border-radius: 999px; background: var(--ink); pointer-events: none; display: grid; place-items: center; mix-blend-mode: normal; }
+.cursor span { color: var(--cream); font-size: 14px; font-weight: 700; opacity: 0; transition: opacity .2s; }
+.cursor.is-view span { opacity: 1; }
+
+/* Scroll progress */
+.scroll-progress { position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 95; background: #7a1430; transform: scaleX(0); transform-origin: left center; pointer-events: none; }
+
+/* Page wipe */
+.page-wipe { position: fixed; inset: 0; z-index: 100; background: var(--wine); display: grid; place-items: center; visibility: hidden; pointer-events: none; transform: translateY(100%); }
+.page-wipe img { opacity: 0; }
+
+/* Grain on cream */
+.cream { position: relative; }
+.cream::after { content: ''; position: absolute; inset: 0; pointer-events: none; opacity: var(--grain, .05); mix-blend-mode: multiply; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+
+/* Tap-to-copy note */
+[data-copy] { position: relative; cursor: copy; }
+.copied { position: absolute; left: 0; top: 100%; margin-top: 6px; font-size: 13px; font-weight: 700; letter-spacing: .04em; background: var(--cream); color: var(--ink); padding: 4px 10px; border-radius: 999px; pointer-events: none; white-space: nowrap; }
+
+@media (prefers-reduced-motion: reduce) {
+  .page-wipe { display: none; }
+  [data-arrow], [data-pillar], [data-card] { transition: none; transform: none !important; }
+}

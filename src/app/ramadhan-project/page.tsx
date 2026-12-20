@@ -178,7 +178,7 @@ export default function RamadhanProjectPage() {
 <div aria-hidden="true" style={{ width: "130px", height: "30px", borderRadius: "999px", background: "linear-gradient(90deg, #fff3d6, rgba(255,243,214,.15))" }}></div>
 <div style={{ display: "flex", flexDirection: "column", gap: "12px", alignItems: "center" }}>
 <span style={{ fontSize: "14px", fontWeight: "700", letterSpacing: ".14em", textTransform: "uppercase", color: "#f3b9c9" }}>Ramadhan Project</span>
-<a className="btn" href="tel:+255694507216" style={{ fontSize: "clamp(28px, 3vw, 38px)", fontWeight: "700", textDecoration: "none", color: "#fff3d6" }}>+255 694 507 216</a>
+<a className="btn" data-copy="+255694507216" href="tel:+255694507216" style={{ fontSize: "clamp(28px, 3vw, 38px)", fontWeight: "700", textDecoration: "none", color: "#fff3d6" }}>+255 694 507 216</a>
 <span style={{ fontSize: "22px", fontWeight: "300" }}>Yunus Imran Osman</span>
 </div>
 <span style={{ fontSize: "38px", fontWeight: "700" }}>Airtel Money</span>

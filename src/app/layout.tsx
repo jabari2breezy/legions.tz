@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import { Marcellus, Plus_Jakarta_Sans, Aref_Ruqaa } from 'next/font/google'
 import './globals.css'
-import Motion from '@/components/Motion'
+import MotionRoot from '@/components/MotionRoot'
 
 const display = Marcellus({ subsets: ['latin'], weight: '400', variable: '--font-display', display: 'swap' })
 const body = Plus_Jakarta_Sans({ subsets: ['latin'], weight: ['300', '400', '500', '700', '800'], variable: '--font-body', display: 'swap' })
@@ -19,7 +19,11 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${display.variable} ${body.variable} ${arabic.variable}`}>
+    <html lang="en" className={`${display.variable} ${body.variable} ${arabic.variable}`} suppressHydrationWarning>
+      <head>
+        {/* Hide only the hero pieces that animate in, and only when motion will run. Shown again after 2.5s whatever happens. */}
+        <script dangerouslySetInnerHTML={{ __html: "(function(d){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;d.classList.add('motion-pending');setTimeout(function(){d.classList.remove('motion-pending')},2500)})(document.documentElement)" }} />
+      </head>
       <body>
         <svg width="0" height="0" aria-hidden="true" style={{ position: 'absolute' }}>
           <defs>
@@ -34,7 +38,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <div className="site">
           <main>{children}</main>
         </div>
-        <Motion />
+        <MotionRoot />
       </body>
     </html>
   )
