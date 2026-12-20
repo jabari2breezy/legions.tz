@@ -22,6 +22,8 @@ export default function Intro() {
     let raf = 0
     let alive = true
     let leaving = false
+    let solid = false
+    const logo = el.querySelector<HTMLImageElement>('.intro-logo')!
     let tl: gsap.core.Timeline | undefined
     let auto: gsap.core.Tween | undefined
     const ctx = cv.getContext('2d')!
@@ -53,6 +55,7 @@ export default function Intro() {
       const step = Math.max(3, Math.round(Math.sqrt((w * h) / (small ? 900 : 1500))))
       const cx = W / 2 - w / 2
       const cy = H * (small ? 0.27 : 0.27) - h / 2
+      Object.assign(logo.style, { left: cx + 'px', top: cy + 'px', width: w + 'px', height: h + 'px' })
       const targets: [number, number][] = []
       for (let y = 0; y < h; y += step) for (let x = 0; x < w; x += step) {
         if (data[(y * w + x) * 4 + 3] > 120) targets.push([cx + x + (Math.random() - 0.5) * 1.5, cy + y + (Math.random() - 0.5) * 1.5])
@@ -81,7 +84,7 @@ export default function Intro() {
           const dx = p.x - pointer.x, dy = p.y - pointer.y, d2 = dx * dx + dy * dy
           if (d2 < 9000) { const f = (9000 - d2) / 9000 * 4.5; const d = Math.sqrt(d2) || 1; p.vx += (dx / d) * f; p.vy += (dy / d) * f }
           p.vx *= 0.86; p.vy *= 0.86
-          p.a = Math.min(1, p.a + 0.03)
+          p.a = solid ? Math.max(0, p.a - 0.06) : Math.min(1, p.a + 0.03)
         } else if (leaving) {
           p.a = Math.max(0, p.a - 0.018)
         }
@@ -126,17 +129,22 @@ export default function Intro() {
       const q = gsap.utils.selector(el)
       tl = gsap.timeline()
       tl.set(el, { autoAlpha: 1 })
-        .fromTo(q('.intro-letter'), { yPercent: 115, rotate: 6, autoAlpha: 1 }, { yPercent: 0, rotate: 0, duration: 1.1, ease: 'expo.out', stagger: 0.07 }, 1.5)
-        .fromTo(q('.intro-rule'), { scaleX: 0 }, { scaleX: 1, duration: 1.1, ease: 'expo.inOut' }, 1.9)
-        .fromTo(q('.intro-sub span'), { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: 0.7, ease: 'power3.out', stagger: 0.08 }, 2.2)
-        .fromTo(q('.intro-enter, .intro-skip'), { autoAlpha: 0, y: 16, scale: 0.9 }, { autoAlpha: 1, y: 0, scale: 1, duration: 0.8, ease: 'back.out(1.7)', stagger: 0.1 }, 2.6)
+        // the swarm settles, then the mark turns solid with a flash of light
+        .fromTo(logo, { autoAlpha: 0, scale: 1.06, filter: 'brightness(2.2) blur(6px)' }, { autoAlpha: 1, scale: 1, filter: 'brightness(1) blur(0px)', duration: 0.9, ease: 'power3.out', onStart: () => { solid = true } }, 2.3)
+        .fromTo(q('.intro-flash'), { autoAlpha: 0, scale: 0.4 }, { autoAlpha: 0.9, scale: 1.4, duration: 0.35, ease: 'power2.out', yoyo: true, repeat: 1 }, 2.25)
+        .fromTo(q('.intro-letter'), { yPercent: 115, rotate: 6, autoAlpha: 1 }, { yPercent: 0, rotate: 0, duration: 1.1, ease: 'expo.out', stagger: 0.07 }, 2.5)
+        .fromTo(q('.intro-rule'), { scaleX: 0 }, { scaleX: 1, duration: 1.1, ease: 'expo.inOut' }, 2.9)
+        .fromTo(q('.intro-sub span'), { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: 0.7, ease: 'power3.out', stagger: 0.08 }, 3.2)
+        .fromTo(q('.intro-enter, .intro-skip'), { autoAlpha: 0, y: 16, scale: 0.9 }, { autoAlpha: 1, y: 0, scale: 1, duration: 0.8, ease: 'back.out(1.7)', stagger: 0.1 }, 3.5)
       // the ring around Enter fills, then we go in on our own
-      auto = gsap.fromTo(q('.intro-ring circle'), { strokeDashoffset: 176 }, { strokeDashoffset: 0, duration: 4.2, ease: 'none', delay: 2.8, onComplete: () => enter() })
+      auto = gsap.fromTo(q('.intro-ring circle'), { strokeDashoffset: 176 }, { strokeDashoffset: 0, duration: 4.2, ease: 'none', delay: 3.7, onComplete: () => enter() })
 
       enter = () => {
         if (leaving) return
         leaving = true
         auto?.kill(); tl?.kill()
+        gsap.set(logo, { autoAlpha: 0 })
+        for (const p of parts) { p.a = 1; p.x = p.tx; p.y = p.ty }
         // burst: every light flies outward
         for (const p of parts) {
           const dx = p.x - W / 2, dy = p.y - H * 0.4, d = Math.hypot(dx, dy) || 1
@@ -170,6 +178,8 @@ export default function Intro() {
       <div className="intro-half top wine" />
       <div className="intro-half bottom wine" />
       <canvas ref={canvas} className="intro-canvas" aria-hidden="true" />
+      <img className="intro-logo" src="/images/mark-cream.png" alt="" aria-hidden="true" />
+      <span className="intro-flash" aria-hidden="true" />
       <div className="intro-content">
         <h2 className="intro-name" aria-label="Legions">
           {'LEGIONS'.split('').map((c, i) => (

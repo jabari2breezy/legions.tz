@@ -131,6 +131,8 @@ html.intro-on .intro { position: fixed; inset: 0; z-index: 200; display: block; 
 .intro-half.top { top: 0; }
 .intro-half.bottom { bottom: 0; }
 .intro-canvas { position: absolute; inset: 0; touch-action: none; }
+.intro-logo { position: absolute; opacity: 0; visibility: hidden; object-fit: contain; pointer-events: none; filter: drop-shadow(0 0 30px rgba(243, 185, 201, .35)); }
+.intro-flash { position: absolute; left: 50%; top: 27%; width: min(70vw, 520px); aspect-ratio: 1; margin: calc(min(70vw, 520px) / -2) 0 0 calc(min(70vw, 520px) / -2); border-radius: 50%; background: radial-gradient(circle, rgba(255, 243, 214, .55), rgba(243, 185, 201, .15) 45%, transparent 70%); opacity: 0; visibility: hidden; pointer-events: none; }
 .intro-content { position: absolute; left: 0; right: 0; top: 47%; display: flex; flex-direction: column; align-items: center; gap: 18px; padding: 0 20px; pointer-events: none; }
 .intro-name { margin: 0; display: flex; font-family: var(--font-display), Georgia, serif; font-weight: 400; font-size: clamp(64px, 15vw, 210px); line-height: .9; letter-spacing: .04em; }
 .intro-mask { display: inline-block; overflow: hidden; padding: 0 .005em .04em; }
